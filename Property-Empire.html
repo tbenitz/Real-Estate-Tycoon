@@ -6,9 +6,214 @@
 @media(max-width:800px){.workspace{grid-template-columns:52px minmax(0,1fr) 242px}.rail{padding:8px 2px}.navbutton{width:47px;font-size:9px}.navicon{font-size:19px!important}.brand{flex:0 0 auto}.brand div{display:none}.topstats{gap:10px}.stat strong{font-size:16px}.topstats .stat:nth-child(3){display:none}.topbar{height:65px}.workspace{height:calc(100dvh - 101px)}.city-title{padding:8px 10px}.city-title h1{font-size:20px}.city-header{top:8px;left:8px;right:8px;flex-wrap:wrap}.maptoolbar{top:126px;left:8px}.zoom-controls{right:8px;top:173px}.minimap{display:none}.maphint{padding:6px;font-size:10px}.campaign{padding:8px;min-height:66px}.campaign-inner{gap:6px}.campaign-inner button{padding:6px;font-size:11px}.page{padding:14px}.grid2,.grid3{grid-template-columns:1fr}.detailgrid{gap:5px}.detail{padding:6px}.inspector{padding:10px}}
 @media(max-width:600px){body{overflow:auto}.topbar{position:sticky;top:0;height:auto;min-height:64px;flex-wrap:wrap}.topstats{flex:1;min-width:150px}.time-controls{width:100%;display:flex;align-items:center;justify-content:space-between}.workspace{display:grid;height:auto;grid-template-columns:1fr;grid-template-rows:auto auto auto}.rail{flex-direction:row;overflow-x:auto;align-items:center;justify-content:flex-start;border:0;border-bottom:1px solid var(--line);gap:3px}.navbutton{min-width:55px}.main{height:62vh;min-height:380px}.inspector{border-left:0;border-top:1px solid var(--line);max-height:none;overflow:visible}.statusbar{position:sticky;bottom:0;z-index:5}.city-header{flex-wrap:nowrap}.maptoolbar{top:100px}.zoom-controls{top:145px}.maplower{bottom:30px}.camera{max-width:80%;flex-wrap:wrap}.dialog{padding:14px}.grid2{grid-template-columns:1fr 1fr}#ticker{display:none}#player{flex:1}.campaign-title{font-size:10px}.campaign-main b{font-size:12px}}
 
+/* Metropolitan update — compact, one-screen management. */
+:root{--bg:#111d23;--panel:#172830;--panel2:#233740;--line:#35494e;--text:#ecf1ef;--muted:#97abb0;--accent:#8ed9b4;--gold:#edc17a;--green:#75e1b3;--red:#ef9891;--ink:#11282a}
+button{font-weight:650;border-radius:7px;letter-spacing:0}
+button.primary{background:#9adcb6;color:#102d25;border-color:#a0e5be}
+button.primary:hover{background:#c1f0d3}
+button.active{background:#42685d;color:#e8fff0;border-color:#83bda6}
+.topbar{height:68px;gap:19px;padding:9px 19px;background:#101b21}
+.brand{flex-basis:196px}.brandmark{background:#263d3c;border-color:#72968b;color:#97e1c0}
+.workspace{height:calc(100dvh - 102px);grid-template-columns:74px minmax(0,1fr) 340px}
+.workspace.wide-page{grid-template-columns:74px minmax(0,1fr)}
+.rail{background:#111e24;padding:8px 4px;gap:3px;overflow:hidden}
+.navbutton{width:65px;padding:6px 3px 6px;gap:2px;border-radius:7px;font-size:10px}
+.navbutton .navicon{font-size:21px}
+.navbutton.active{background:#293f3f;color:#d4f4e2;border-color:#46645e}
+.main{min-width:0;min-height:0}.city-view{min-height:0}
+.statusbar{height:34px;background:#101b21}
+.campaign{min-height:68px;padding:9px 16px;background:#182a31}
+.campaign-title{font-size:10px;letter-spacing:.09em}.campaign-steps{margin-top:6px}
+.campaign-inner{gap:10px}.campaign-inner>button{font-size:12px;padding:7px 10px}
+.city-header{top:12px;left:12px;right:12px;align-items:flex-start}
+.city-title{padding:11px 13px;background:#15282eea;border-color:#82958d77;min-width:180px}
+.city-title h1{font-size:25px;letter-spacing:-.05em}
+.city-info{display:flex;align-items:center;gap:5px;font-size:10px;color:#b8c7c4;white-space:nowrap}
+.middot{color:#6e8785}
+.camera{padding:3px;gap:2px;border-color:#7a958e88}
+.camera button{padding:7px 10px;font-size:11px}
+.camera button.active{background:#a4dfba;color:#193d2f}
+.maptoolbar{top:100px;left:12px;padding:3px;max-width:calc(100% - 55px);gap:2px}
+.maptoolbar button{padding:6px 8px;font-size:11px}
+.maptoolbar button.active{background:#a0d6b7}
+.maptoolbar button:last-child{border-left:1px solid #56736e;border-radius:0 5px 5px 0}
+.city-quick{position:absolute;top:145px;left:12px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;max-width:calc(100% - 62px);pointer-events:auto}
+.city-quick .tiny{background:#172a2ee8;border-color:#63817b;color:#e1eee7;box-shadow:0 2px 8px #0002}
+.city-quick .primary{background:#a2dfb8;color:#193a2e;border-color:#b3eac7}
+.owned-counter{display:flex;align-items:center;gap:7px;font-size:11px;padding:5px 9px;border-radius:7px;background:#133a34ef;border:1px solid #48977c;color:#bdf8d8;white-space:nowrap}
+.green-dot{height:8px;width:8px;background:#34e9a9;border-radius:50%;box-shadow:0 0 10px #25dca0}
+.zoom-controls{right:12px;top:99px;padding:3px;gap:2px}
+.zoom-controls button{height:31px;width:31px}
+.maplower{left:12px;right:12px;bottom:32px}
+.maphint{gap:5px;padding:9px 11px;font-size:10px;background:#15272ce9}
+.minimap{padding:7px;background:#15272ce9}
+.minimap .spread{margin-bottom:4px}
+.minimap .spread button{padding:2px 5px;font-size:10px}
+.mini-grid{width:152px;height:152px;gap:1px;background:#172c30}
+.mini-district{background:#445955!important;border:1px solid #637b71!important;border-radius:1px!important}
+.mini-district:hover{background:#b69a60!important}
+.mini.sel{outline:2px solid #fff5ca}
+.world-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.world-label{position:absolute;pointer-events:auto;transform:translate(-50%,-100%);padding:3px 7px!important;white-space:nowrap;border-radius:5px;font-size:10px;font-weight:800;box-shadow:0 2px 9px #0c171a99;line-height:1.2}
+.world-label.owned{background:#136d50;color:#e4fff1;border:1px solid #63fabc}
+.world-label.owned:hover{background:#28b680;color:#062d1e}
+.world-label.locked{background:#1b3033e8;color:#e5ce9e;border:1px solid #b49a69;font-size:10px;font-weight:650;transform:translate(-50%,-50%)}
+.world-label.locked:hover{background:#a68950;color:#182820}
+.scene-hint{font-size:10px;padding:5px 6px}
+.inspector{display:flex;flex-direction:column;padding:14px;background:#182a31;overflow:hidden;gap:0;min-height:0}
+.inspector-top{flex:none}
+.inspector-top .smallcaps{font-size:10px}
+.property-heading{display:flex;align-items:center;gap:10px;margin:12px 0 8px;min-width:0}
+.property-heading .property-icon{flex:none;height:42px;width:42px}
+.property-heading h2{font-size:22px;line-height:1.16;letter-spacing:-.04em}
+.property-heading .fine{font-size:11px;margin-top:2px}
+.property-icon.owned-icon{background:#245947;color:#a9eac4;border:1px solid #579576}
+.valuation{display:flex;align-items:end;justify-content:space-between;gap:8px;padding:9px 0 10px;border-top:1px solid var(--line)}
+.valuation .property-value{margin:2px 0 0;font-size:30px;line-height:1.07}
+.val-actions button{margin-bottom:2px}
+.inspector-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;background:#102127;padding:3px;border-radius:8px;margin-bottom:9px}
+.inspector-tabs button{border-color:transparent;background:transparent;padding:8px 4px;font-size:11px;color:#aabebe}
+.inspector-tabs button.active{background:#35534e;color:#dff5e7;border-color:#577b6d}
+.inspector-body{flex:1;min-height:0;overflow:hidden;padding:2px 0}
+.property-facts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 9px}
+.property-facts .detail{background:#20363c;padding:7px 9px;border-color:#385056}
+.property-facts .detail b{font-size:14px;margin-top:1px}
+.property-facts .detail small{font-size:10px}
+.property-meta{padding:2px 0 5px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.property-meta .labelrow{font-size:11px;margin:6px 0;gap:8px}.property-meta .labelrow b{text-align:right;overflow:hidden;text-overflow:ellipsis;max-width:62%;white-space:nowrap}
+.quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.quick-actions button{font-size:11px;padding:9px 5px;min-width:0}
+.actiontiles{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.actiontiles button{font-size:12px;min-height:46px;padding:8px 6px}
+.inspector-body .actiongroup{margin-top:7px;gap:6px}
+.inspector-body .actiongroup button{font-size:12px;padding:8px}
+.project-summary{padding:9px;background:#21373d;border:1px solid #385055;border-radius:7px;margin:5px 0 8px}
+.project-summary .fine{margin-top:5px}.project-summary .bar{margin-top:6px}
+.progress-stage{margin:5px 0;font-size:11px}
+.history-entry{font-size:12px;padding:8px 0;border-bottom:1px solid #354a4e;color:#bfcdca}
+.inspector-bottom{flex:none;border-top:1px solid var(--line);padding-top:10px;margin-top:8px;background:#182a31}
+.owned-picker{display:grid;grid-template-columns:31px minmax(0,1fr) 31px;gap:5px;align-items:center;margin-top:7px}
+.owned-picker select{font-size:11px;padding:7px 6px;height:33px}
+.owned-picker button{height:33px;font-size:19px}
+.inspector-bottom>.fine{font-size:11px;margin-top:4px}
+.page{padding:18px 24px 14px;background:linear-gradient(135deg,#1c3037 0%,#13242c 75%);overflow:hidden}
+.page-title{margin:0 0 15px;gap:10px;align-items:center;min-height:42px}
+.page-title h1{font-size:28px}.page-title p{margin-top:3px;font-size:12px;line-height:1.3}
+.page-title>button{flex:none}
+.page-tabs{display:flex;align-items:center;gap:5px;border-bottom:1px solid #40585d;margin:0 0 12px}
+.page-tabs button{border-radius:6px 6px 0 0;border-color:transparent;background:transparent;padding:8px 14px;color:#aac0c1;font-size:12px}
+.page-tabs button.active{background:#35574e;border-color:#54786d;border-bottom-color:#35574e;color:#e0f4e6}
+.summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.summary-item{padding:10px 13px;background:#20353c;border:1px solid #385056;border-radius:8px;min-width:0}
+.summary-item>span{display:block;font-size:10px;color:#a3babc;text-transform:uppercase;letter-spacing:.08em}
+.summary-item strong{display:block;font-size:22px;letter-spacing:-.03em;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.summary-item .bar{margin-top:3px}
+.page-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-content:start}
+.page-cards .card{padding:12px;background:#1b3037;border-color:#3b5458}
+.page-cards .card h3{line-height:1.2;margin:7px 0;font-size:14px}
+.page-cards .card p{font-size:12px;line-height:1.35;margin:5px 0 9px}
+.page-cards .card .fine{font-size:11px;line-height:1.25}
+.page-cards .card .price{font-size:21px}
+.page-cards .card .actions{margin-top:9px}
+.page-cards .card .actions button{padding:7px 9px}
+.page-cards .empty{grid-column:1/-1}
+.listing-head{display:flex;align-items:center;gap:9px;margin:9px 0}
+.listing-head .property-icon{height:33px;width:33px;flex:none;font-size:21px}
+.listing-head h3{margin:1px 0!important;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.listing-head>div:last-child{min-width:0}
+.listing-controls{display:flex;align-items:start;gap:10px;margin-bottom:11px}
+.listing-controls .skill-tabs{flex:1;gap:4px;margin:0}
+.listing-controls .skill-tabs button{font-size:11px;padding:6px 9px}
+.listing-controls input{width:210px;padding:7px 10px;font-size:12px}
+.pager{display:flex;align-items:center;justify-content:center;gap:14px;color:#a5bcbc;font-size:11px;margin-top:12px}
+.pager button{min-width:77px;font-size:11px;padding:7px 10px}
+.compact-list .list-row{padding:9px 0}
+.tablewrap td,.tablewrap th{padding:9px 8px}
+.tablewrap .fine{font-size:11px}
+.skill-tabs{margin-bottom:10px;gap:5px}.skill-tabs button{padding:7px 10px}
+.skill-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.skill-node{min-height:91px;font-size:12px;padding:10px}
+.skill-node b{font-size:13px}.skill-node small{font-size:10px}
+.district-workspace{display:grid;grid-template-columns:minmax(0,1fr) 295px;gap:13px;height:calc(100% - 61px);min-height:0}
+.district-atlas{min-width:0;min-height:0;display:flex;flex-direction:column;background:#12282e;border:1px solid #405b60;border-radius:11px;padding:9px;gap:8px}
+.district-grid{display:grid;gap:4px;flex:1;min-height:0}
+.district-tile{display:flex;align-items:center;justify-content:center;flex-direction:column;min-width:0;min-height:0;gap:2px;border-radius:5px;padding:3px;text-align:center;overflow:hidden}
+.district-tile b{font-size:11px;line-height:1.1;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.district-tile small{font-size:10px;line-height:1.1;color:inherit;opacity:.8}
+.district-symbol{font-size:12px;line-height:1}
+.district-tile.open{background:#2d6253;border-color:#5eac87;color:#d9f7e5}
+.district-tile.reachable{background:#695b3d;border-color:#bd9f63;color:#f6e6b9}
+.district-tile.locked{background:#273c40;border-color:#415b5e;color:#99aca9}
+.district-tile.chosen{border:2px solid #ebdb9f;box-shadow:inset 0 0 0 1px #ebdb9f}
+.district-legend{display:flex;justify-content:center;gap:16px;font-size:10px;color:#a6bcbc}
+.district-legend span{display:flex;align-items:center;gap:4px}.district-legend i{width:9px;height:9px;border-radius:2px}
+.open-swatch{background:#68c8a2}.reach-swatch{background:#c3a463}.locked-swatch{background:#536b6a}
+.district-panel{display:flex;flex-direction:column;min-height:0;padding:14px;gap:6px}
+.district-panel h2{font-size:23px;letter-spacing:-.04em;margin:3px 0}
+.district-panel .pillrow{margin:2px 0 5px}
+.district-panel .property-facts{margin:3px 0}
+.district-panel p{margin:3px 0;font-size:12px;line-height:1.45}
+.district-panel .warning{padding:8px;font-size:11px}
+.district-progress{margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
+.district-progress .bar{margin-top:7px}
+.dialog{background:#1c3136}.dialog .grid2 .card{padding:10px}
+@media(max-height:760px) and (min-width:801px){
+ .navbutton{padding:5px 3px;gap:1px}.navbutton .navicon{font-size:18px}
+ .rail{gap:2px;padding-top:5px}.page{padding:14px 20px 10px}.page-title{margin-bottom:11px;min-height:35px}
+ .page-title h1{font-size:25px}.page-title p{font-size:11px}
+ .inspector{padding:11px;gap:0}.property-heading{margin:8px 0 6px}.property-heading h2{font-size:20px}.valuation{padding:6px 0 8px}.valuation .property-value{font-size:26px}
+ .inspector-tabs{margin-bottom:7px}.inspector-tabs button{padding:7px 3px;font-size:10px}
+ .property-facts{gap:5px;margin-bottom:6px}.property-facts .detail{padding:5px 7px}.property-facts .detail b{font-size:13px}
+ .property-meta .labelrow{margin:4px 0}.quick-actions button{padding:8px 3px}.inspector-bottom{padding-top:6px;margin-top:5px}
+ .summary-item{padding:8px 11px}.summary-item strong{font-size:20px}
+ .district-workspace{height:calc(100% - 48px)}.district-panel{padding:11px;gap:4px}.district-panel p{font-size:11px}
+ .district-tile b{font-size:10px}.district-tile small{font-size:9px}.district-symbol{font-size:10px}.district-grid{gap:3px}
+}
+@media(max-width:1100px){
+ .workspace{grid-template-columns:64px minmax(0,1fr) 306px}.workspace.wide-page{grid-template-columns:64px minmax(0,1fr)}
+ .navbutton{width:56px;font-size:9px}.brand{flex-basis:175px}.topbar{gap:13px}
+ .district-workspace{grid-template-columns:minmax(0,1fr) 260px}.district-tile b{font-size:10px}
+ .listing-controls input{width:175px}.city-info{font-size:10px}.city-title{min-width:160px}
+ .page-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:800px){
+ .workspace{grid-template-columns:54px minmax(0,1fr) 246px}.workspace.wide-page{grid-template-columns:54px minmax(0,1fr)}
+ .topbar{height:63px;padding:8px;gap:8px}.brand{flex-basis:auto}
+ .workspace{height:calc(100dvh - 97px)}.navbutton{width:47px}.page{padding:12px}
+ .camera button{padding:5px}.maptoolbar{top:118px;left:8px}.city-quick{top:188px;left:8px}.zoom-controls{right:8px;top:183px}
+ .city-title{padding:8px 10px;min-width:0}.city-title h1{font-size:21px}.city-info{flex-wrap:wrap;font-size:9px}
+ .inspector{padding:9px}.inspector-tabs button{font-size:9px;padding:7px 2px}.property-heading h2{font-size:18px}.property-heading .property-icon{height:32px;width:32px}
+ .property-facts .detail{padding:5px 6px}.property-meta .labelrow{font-size:10px}
+ .page-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.listing-controls{flex-wrap:wrap}.listing-controls input{width:100%}
+ .summary-item{padding:8px}.summary-item strong{font-size:17px}
+ .district-workspace{grid-template-columns:minmax(0,1fr) 210px;gap:7px}
+ .district-panel{padding:10px}.district-panel h2{font-size:19px}.district-panel .property-facts{gap:4px}
+ .district-tile b{font-size:9px}.district-tile small{font-size:9px}
+ .skill-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .campaign-inner>button{font-size:10px;padding:5px 6px}
+}
+@media(max-width:600px){
+ body{overflow:auto}.topbar{height:auto;min-height:64px}.workspace,.workspace.wide-page{height:auto;display:grid;grid-template-columns:1fr;grid-template-rows:auto auto auto}
+ .rail{overflow-x:auto;padding:5px;flex-direction:row;gap:5px}.navbutton{width:56px;min-width:56px}
+ .main{height:66vh;min-height:410px}.workspace.wide-page .main{height:auto;min-height:calc(100dvh - 180px)}
+ .inspector{height:auto;min-height:435px;overflow:visible}.inspector-body{overflow:visible}.inspector-bottom{margin-top:10px}
+ .page{overflow:visible;min-height:450px}.district-workspace{height:auto;grid-template-columns:1fr}.district-grid{min-height:405px}.district-panel{min-height:295px}
+ .district-tile b{font-size:10px}.district-tile small{font-size:9px}
+ .summary-grid{gap:5px}.summary-item strong{font-size:15px}.summary-item>span{font-size:9px}
+ .maptoolbar{top:81px}.city-quick{top:124px}.city-header{top:8px;left:8px;right:8px}
+ .zoom-controls{top:82px}.page-title h1{font-size:24px}
+ .page-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-height:620px) and (min-width:601px){
+ .rail{overflow:auto}.inspector-body{overflow:auto}.page{overflow-y:auto}.district-workspace{min-height:305px}
+ .city-quick{top:125px}.maptoolbar{top:86px}.city-title{padding:6px 10px}.city-title h1{font-size:22px}
+ .campaign{min-height:55px;padding:6px 11px}.campaign-title{font-size:9px}
+}
+.world-label.selected{background:#f3d895;color:#382f1f;border:1px solid #fff2c3}
+
 </style></head>
 <body><div id="app"><header class="topbar"><div class="brand"><span class="brandmark">▥</span><div><b>PROPERTY EMPIRE</b><small>THE DYNASTY</small></div></div><div class="topstats" id="topstats"></div><div class="time-controls"><div class="date" id="date"></div><div id="speeds"></div></div></header>
-<div class="workspace"><nav class="rail" id="nav"></nav><main class="main"><div id="cityView" class="city-view"><canvas id="world" tabindex="0" aria-label="Interactive 3D city map"></canvas><div class="city-header"><div class="city-title"><span class="smallcaps" id="regionLabel">REGION 01</span><h1 id="cityName">Ashford</h1><div id="cityInfo" class="city-info"></div></div><div class="camera" id="camera"></div></div><div class="maptoolbar" id="maptoolbar"></div><div class="zoom-controls"><button data-act="zoom" data-v="-1" title="Zoom in">+</button><button data-act="zoom" data-v="1" title="Zoom out">−</button><button data-act="resetcamera" title="Reset map">⌂</button><button data-act="night" title="Toggle daylight">◐</button></div><div class="maplower"><div id="mapHint" class="maphint"></div><div id="minimap" class="minimap"></div></div><div class="scene-hint" id="sceneHint">Drag to orbit · Shift-drag to pan · Scroll to zoom · Click a building</div></div><div id="page" class="page hidden"></div><div id="campaign" class="campaign"></div></main><aside id="inspector" class="inspector"></aside></div>
+<div class="workspace"><nav class="rail" id="nav"></nav><main class="main"><div id="cityView" class="city-view"><canvas id="world" tabindex="0" aria-label="Interactive 3D city map"></canvas><div id="worldLabels" class="world-labels"></div><div class="city-header"><div class="city-title"><span class="smallcaps" id="regionLabel">METROPOLITAN AREA</span><h1 id="cityName">Ashford</h1><div id="cityInfo" class="city-info"></div></div><div class="camera" id="camera"></div></div><div class="maptoolbar" id="maptoolbar"></div><div id="cityQuick" class="city-quick"></div><div class="zoom-controls"><button data-act="zoom" data-v="-1" title="Zoom in">+</button><button data-act="zoom" data-v="1" title="Zoom out">−</button><button data-act="resetcamera" title="Reset map">⌂</button><button data-act="night" title="Toggle daylight">◐</button></div><div class="maplower"><div id="mapHint" class="maphint"></div><div id="minimap" class="minimap"></div></div><div class="scene-hint" id="sceneHint">Drag to orbit · Shift-drag to pan · Scroll to zoom · Click a building</div></div><div id="page" class="page hidden"></div><div id="campaign" class="campaign"></div></main><aside id="inspector" class="inspector"></aside></div>
 <footer class="statusbar"><div id="player"></div><div id="ticker"></div><button data-act="save" title="Save game">Save</button><button data-act="settings" title="Settings & controls">⚙</button></footer></div>
 <div id="modal" class="modal hidden" role="dialog" aria-modal="true"></div><div id="toast" class="toast" aria-live="polite"></div>
 <script>
@@ -59,9 +264,75 @@ function makeCity(id,seed,name,kind='Balanced',size=10){
  let starter=lots.find(p=>p.x===1&&p.z===1); starter.asking=24000;starter.listed=true;starter.owner='Eleanor Shaw';starter.rent=1050;starter.occupancy=0;
  return {id,name,kind,seed,size,lots,population:round(size*size*84*prosperity),market:{Residential:prosperity,Commercial:prosperity,Industrial:prosperity,'Mixed-use':prosperity},trend:[100],cycle:'Stable',rivals:[{name:'Meridian Holdings',count:6,cash:400000},{name:'Northline Development',count:4,cash:260000}]};
 }
+// One persistent metropolitan area. The starter core and every neighborhood share world coordinates.
+const DISTRICT_SIZE=5;
+const districtDescriptors={
+ North:['Northgate','Cedar Heights','Pine Ridge','Summit Terrace'],
+ South:['Southbank','Foundry Quarter','Garden District','Southfields'],
+ West:['Westwood','Riverside','Willow Park','Oak Meadows'],
+ East:['East Market','Harbor Point','Lakeview','Union Square'],
+ Northwest:['Briar Ridge','Maple Grove','Crestwood','Redwood'],
+ Northeast:['North Market','Cedar Cross','Highland','Broadway'],
+ Southwest:['Old Mill','Westgate','Cottonwood','River Bend'],
+ Southeast:['Industrial Park','Copper Works','Meridian','Sunset'],
+};
+const districtContains=(d,x,z)=>x>=d.x&&z>=d.z&&x<d.x+d.w&&z<d.z+d.h;
+const districts=c=>c.districts||[];
+const districtAt=(c,x,z)=>districts(c).find(d=>districtContains(d,x,z));
+const districtOf=(s,p)=>p?districtAt(city(s),p.x,p.z):null;
+const bounds=c=>{const ds=districts(c);return ds.length?{minX:Math.min(...ds.map(d=>d.x)),minZ:Math.min(...ds.map(d=>d.z)),maxX:Math.max(...ds.map(d=>d.x+d.w-1)),maxZ:Math.max(...ds.map(d=>d.z+d.h-1))}:{minX:0,minZ:0,maxX:c.size-1,maxZ:c.size-1};};
+const districtAdjacent=(a,b)=>((a.x+a.w===b.x||b.x+b.w===a.x)&&Math.max(a.z,b.z)<Math.min(a.z+a.h,b.z+b.h))||((a.z+a.h===b.z||b.z+b.h===a.z)&&Math.max(a.x,b.x)<Math.min(a.x+a.w,b.x+b.w));
+function describeDistrict(x,z,seed){
+ const horiz=x<0?'West':x>=10?'East':'',vert=z<0?'North':z>=10?'South':'';
+ const dir=vert+horiz.toLowerCase();const direction=vert&&horiz?dir:vert||horiz;
+ const list=districtDescriptors[direction]||['Ashford Heights','Ashford Green','Ashford Exchange','Ashford Point'];
+ const ring=Math.max(x<0?-x/5:x>=10?1+(x-10)/5:0,z<0?-z/5:z>=10?1+(z-10)/5:0);
+ const r=rng((seed+Math.imul(x+61,8191)+Math.imul(z+97,131071))>>>0);
+ const variant=Math.abs(Math.floor(x/5)*13+Math.floor(z/5)*7)%list.length;
+ const theme=direction==='Southeast'||(z>=10&&x>=5)?'Industrial':(x>=10&&z>=0&&z<10)||direction==='Northeast'&&r()>.5?'Commercial':direction==='West'||direction==='Southwest'?'Riverside':r()<.25?'Mixed-use':'Residential';
+ return {id:'district:'+x+':'+z,x,z,w:5,h:5,name:list[variant]+' · '+(x<0?'W':x>=10?'E':'C')+(z<0?'N':z>=10?'S':'C')+ring,theme,ring,unlocked:false,cost:round((ring===1?10000:25000+(ring-2)*17500)*(theme==='Commercial'?1.5:theme==='Industrial'?1.15:1)*(0.9+r()*.2)/500)*500,level:ring===1?2:5+(ring-2)*3};
+}
+function createDistrictLots(c,d){
+ const r=rng((c.seed+Math.imul(d.x+107,1487)+Math.imul(d.z+109,5209))>>>0),out=[];
+ const taken=new Set(c.lots.map(p=>p.x+','+p.z));
+ for(let z=d.z;z<d.z+d.h;z++)for(let x=d.x;x<d.x+d.w;x++){
+  if(taken.has(x+','+z))continue;
+  let v=r(),type=d.theme==='Industrial'?(v<.48?'warehouse':v<.8?'land':v<.9?'retail':'park'):d.theme==='Commercial'?(v<.32?'office':v<.54?'retail':v<.69?'mixed':v<.86?'apartments':v<.96?'land':'park'):d.theme==='Mixed-use'?(v<.28?'apartments':v<.5?'retail':v<.7?'house':v<.85?'land':'park'):(v<.48?'house':v<.66?'apartments':v<.86?'land':v<.95?'park':'retail');
+  if(x===d.x+2&&z===d.z+2)type='land'; // at least one development site
+  const t=types[type],floors=type==='house'?1+Math.floor(r()*2):type==='apartments'?2+Math.floor(r()*4):type==='office'||type==='mixed'?5+Math.floor(r()*13):t.floors?1:0;
+  const condition=round(52+r()*43),desirability=round(clamp(64+r()*28-d.ring*4+(d.theme==='Riverside'?8:0),35,99));
+  const base=type==='park'?0:round((type==='land'?16000+desirability*280:type==='house'?30000+desirability*620:type==='warehouse'?85000+desirability*1000:48000+floors*t.cost*1.8+desirability*920)*(.8+condition/270)/100)*100;
+  const zone=type==='land'?(d.theme==='Industrial'?'Industrial':d.theme==='Commercial'?'Mixed-use':d.theme==='Mixed-use'?'Mixed-use':'Residential'):t.zone;
+  const rent=round(t.rent*(.6+desirability/185)*(condition/180+.55)/10)*10;
+  const num=1000+(Math.abs(z+100)*100)+(x+100);
+  out.push({id:'metro-'+x+':'+z,x,z,district:d.id,address:num+' '+streets[((z*3+x)%streets.length+streets.length)%streets.length]+' '+(x%3===0?'Ave':'St'),type,zone,floors,style:pick(['Brick','Modern glass','Stone','Contemporary'],r),condition,desirability,base,owner:type==='park'?'City of '+c.name:pick(names,r),listed:type!=='park'&&(type==='land'||r()<.48),asking:round(base*(.88+r()*.25)/100)*100,units:type==='house'?1:Math.max(0,round(floors*t.units)),rent,occupancy:type==='land'||type==='park'?0:round(60+r()*36),satisfaction:round(55+r()*35),loan:0,rate:0,project:null,owned:false,history:[],upgrades:[],mergedTo:null});
+ }
+ return out;
+}
+function setupMetro(s){
+ if(s.version===2&&s.cities.length===1&&s.cities[0].districts?.length)return s;
+ const c=s.cities[0],old=s.cities.slice(1);
+ // Existing saves and any prior expansions keep their actual properties and IDs.
+ for(const former of old){const right=Math.max(...c.lots.map(p=>p.x))+1,minX=Math.min(...former.lots.map(p=>p.x)),minZ=Math.min(...former.lots.map(p=>p.z));for(const p of former.lots){p.x=right+p.x-minX;p.z=p.z-minZ;c.lots.push(p);}c.population+=former.population||0;c.rivals.push(...former.rivals);}
+ c.districts=[{id:'core',x:0,z:0,w:10,h:10,name:'Central Ashford',theme:'Mixed-use',ring:0,unlocked:true,cost:0,level:1}];
+ let maxX=Math.max(19,...c.lots.map(p=>p.x+5)),maxZ=Math.max(19,...c.lots.map(p=>p.z+5)),minX=Math.min(-10,...c.lots.map(p=>p.x-5)),minZ=Math.min(-10,...c.lots.map(p=>p.z-5));
+ // Fresh saves: a 30x30 city footprint, including the 10x10 core.
+ if(!old.length&&c.lots.every(p=>p.x>=0&&p.x<10&&p.z>=0&&p.z<10)){minX=minZ=-10;maxX=maxZ=19;}
+ for(let z=Math.floor(minZ/5)*5;z<=maxZ;z+=5)for(let x=Math.floor(minX/5)*5;x<=maxX;x+=5){
+  if(x>=0&&x<10&&z>=0&&z<10)continue;
+  const d=describeDistrict(x,z,c.seed);d.unlocked=c.lots.some(p=>districtContains(d,p.x,p.z));c.districts.push(d);
+ }
+ for(const d of c.districts){if(d.unlocked&&d.id!=='core')c.lots.push(...createDistrictLots(c,d));}
+ for(const p of c.lots)p.district=districtAt(c,p.x,p.z)?.id||'core';
+ c.size=bounds(c).maxX-bounds(c).minX+1;s.cities=[c];s.activeCity=c.id;s.version=2;
+ for(const m of s.missions)m.city=c.id;
+ return s;
+}
+function unlockStatus(s,d){if(!d)return {ok:false,reason:'Select a neighborhood.'};if(d.unlocked)return {ok:false,reason:'Already unlocked'};if(!districts(city(s)).some(a=>a.unlocked&&districtAdjacent(a,d)))return {ok:false,reason:'Unlock an adjoining neighborhood first.'};if(s.level<d.level)return {ok:false,reason:'Requires level '+d.level};if(s.cash<d.cost)return {ok:false,reason:'Need '+money(d.cost-s.cash)+' more cash'};return {ok:true,reason:'Ready to unlock'};}
+function unlockDistrict(s,id){const c=city(s),d=districts(c).find(d=>d.id===id);let status=unlockStatus(s,d);if(!status.ok)return status.reason;tx(s,-d.cost,'Neighborhood access · '+d.name);d.unlocked=true;c.lots.push(...createDistrictLots(c,d));c.population+=d.w*d.h*72;xp(s,125+d.ring*30);log(s,'Unlocked '+d.name+' — '+d.w*d.h+' more parcels on the same map.');news(s,'Ashford Ledger','City expands into '+d.name,'New property listings and jobs are now open to investors.');check(s);refreshMissions(s);return null;}
 function newGame(background=0,player='Alex',seed=6021){
  let bg=backgrounds[background]||backgrounds[0],s={version:1,player:player.trim().slice(0,32)||'Alex',background:bg[0],day:1,cash:5000,credit:620,xp:0,level:1,points:3,skills:Object.fromEntries(Object.keys(trees).map(k=>[k,k===bg[1]?1:0])),seed,random:seed,cities:[makeCity(0,seed,'Ashford')],activeCity:0,rep:{Public:50,Government:bg[1]==='influence'?65:48,Business:50,Tenants:50,Media:50,Underground:bg[1]==='underground'?32:12,Environment:50},risk:0,missions:[],nextMission:1,employees:[],news:[],ledger:[],achievements:[],stats:{jobs:0,buys:0,builds:0,renovations:0,sales:0,earned:0,missions:0,peak:5000,events:0},event:null,history:[5000],campaign:0,log:[],personal:{home:'Rented apartment',office:false,heir:null},speed:0};
- log(s,'Welcome to Ashford. Start with contracts and build a deposit for 202 Briar St.');news(s,'Ashford Ledger','Local market holds steady','Small contractors are in demand as owners prepare older properties for new tenants.');refreshMissions(s);return s;
+ log(s,'Welcome to Ashford. Start with contracts and build a deposit for 202 Briar St.');news(s,'Ashford Ledger','Local market holds steady','Small contractors are in demand as owners prepare older properties for new tenants.');setupMetro(s);refreshMissions(s);return s;
 }
 function random(s){s.random=(Math.imul(1664525,s.random)+1013904223)>>>0;return s.random/4294967296;}
 const city=s=>s.cities.find(c=>c.id===s.activeCity)||s.cities[0];
@@ -87,7 +358,7 @@ function log(s,msg){s.log.unshift({day:s.day,msg});s.log=s.log.slice(0,50);}
 function news(s,publisher,headline,body){s.news.unshift({day:s.day,publisher,headline,body});s.news=s.news.slice(0,50);}
 function tx(s,n,label){s.cash=round(s.cash+n);if(n>0)s.stats.earned+=n;s.ledger.unshift({day:s.day,amount:round(n),label});s.ledger=s.ledger.slice(0,250);}
 function check(s){
- s.stats.peak=Math.max(s.stats.peak,netWorth(s));let a=[['First Set of Keys',s.stats.buys>0],['First Paycheck',s.stats.jobs>0],['From the Ground Up',s.stats.builds>0],['Fixer Upper',s.stats.renovations>0],['Neighborhood Landlord',owned(s).length>=10],['First Million',netWorth(s)>=1e6],['Global Footprint',s.cities.length>=25],['Regional Reach',s.cities.length>=2],['Corporate Machine',s.employees.length>=8],['Skyline Architect',owned(s).some(p=>p.floors>=50)],['Billionaire',netWorth(s)>=1e9],['Clean Reputation',netWorth(s)>1e6&&s.risk===0&&s.rep.Public>75],['Generational Wealth',!!s.personal.heir]];
+ s.stats.peak=Math.max(s.stats.peak,netWorth(s));let a=[['First Set of Keys',s.stats.buys>0],['First Paycheck',s.stats.jobs>0],['From the Ground Up',s.stats.builds>0],['Fixer Upper',s.stats.renovations>0],['Neighborhood Landlord',owned(s).length>=10],['First Million',netWorth(s)>=1e6],['Metropolitan Empire',districts(city(s)).filter(d=>d.unlocked).length>=25],['Neighborhood Pioneer',districts(city(s)).filter(d=>d.unlocked).length>=2],['Corporate Machine',s.employees.length>=8],['Skyline Architect',owned(s).some(p=>p.floors>=50)],['Billionaire',netWorth(s)>=1e9],['Clean Reputation',netWorth(s)>1e6&&s.risk===0&&s.rep.Public>75],['Generational Wealth',!!s.personal.heir]];
  for(let [name,ok] of a)if(ok&&!s.achievements.includes(name)){s.achievements.push(name);xp(s,80);log(s,'Achievement: '+name);}
 }
 function spendSkill(s,k){if(s.points<1||skill(s,k)>=20||!trees[k])return 'No skill point available.';if(s.level<1+Math.floor(skill(s,k)/5)*5)return 'Reach level '+(1+Math.floor(skill(s,k)/5)*5)+' to unlock the next tier.';s.points--;s.skills[k]++;log(s,'Unlocked '+trees[k][1][s.skills[k]-1]);return null;}
@@ -151,14 +422,13 @@ function step(s,n=1){n=clamp(round(n),1,365);for(let i=0;i<n;i++){
  if(!s.event&&s.day%37===0&&owned(s).length>=2){let p=pick(owned(s),()=>random(s));s.event={kind:'redevelopment',title:'Riverside redevelopment',body:'A civic planning committee wants a partner. Choose an approach for '+p.address+'.',lot:p.id,options:[{label:'Community plan · $2,500',outcome:'community'},{label:'Luxury plan · $4,500',outcome:'luxury'},{label:'Investor partnership · $1,000',outcome:'investor'},{label:'Decline',outcome:'decline'}]};}
  refreshMissions(s);check(s);
  }return null;}
-function expand(s,kind='edge',name='',market='Balanced'){if(kind==='edge'){let c=city(s),cost=10000+c.size*2000;if(s.cash<cost)return 'Expansion requires '+money(cost)+'.';if(c.size>=24)return 'Regional planning limit reached (24×24).';tx(s,-cost,'Annexed surrounding land');let bigger=makeCity(c.id,c.seed,c.name,c.kind,c.size+2);let used=new Set(c.lots.map(p=>p.id));c.lots.push(...bigger.lots.filter(p=>!used.has(p.id)).map(p=>({...p,type:'land',floors:0,units:0,rent:0,occupancy:0,zone:'Residential',owner:'Regional Land Trust',listed:true,asking:round(10000+random(s)*18000),base:22000})));c.size+=2;xp(s,140);log(s,'Annexed land · '+c.size+'×'+c.size+' city blocks.');}
- else{let cost=45000+s.cities.length*15000;if(s.level<8)return 'Reach level 8 to open a regional operation.';if(s.cash<cost)return 'Regional office requires '+money(cost)+'.';tx(s,-cost,'Regional expansion');let id=Math.max(...s.cities.map(c=>c.id))+1;let c=makeCity(id,round(random(s)*4294967295),name.trim().slice(0,30)||regionNames[id%regionNames.length]+' '+(id>=regionNames.length?id:''),marketKinds.includes(market)?market:'Balanced');s.cities.push(c);s.activeCity=id;xp(s,220);log(s,'Opened regional operation in '+c.name);}check(s);refreshMissions(s);return null;}
+function expand(s,id){return unlockDistrict(s,id);}
 function rescue(s){if(s.cash>1000)return 'Restructuring is only available when cash is below $1,000.';for(let p of owned(s))if(p.loan)p.loan=round(p.loan*1.05);tx(s,3500,'Recovery credit line');s.credit=clamp(s.credit-35,300,850);rep(s,'Business',-5);log(s,'Recovery financing approved. Return to paid contracts.');return null;}
 function milestone(s){let goals=[{label:'Complete your first paid contract',done:s.stats.jobs>=1},{label:'Earn $10,000 in cash',done:s.stats.earned>=10000||s.cash>=10000},{label:'Acquire your first property',done:s.stats.buys>=1},{label:'Finish a property renovation',done:s.stats.renovations>=1},{label:'Reach 85% occupancy on a rental',done:owned(s).some(p=>p.occupancy>=85)||s.campaign>=5},{label:'Build an original development',done:s.stats.builds>=1},{label:'Reach $1 million net worth',done:netWorth(s)>=1e6}];while(s.campaign<goals.length&&goals[s.campaign].done){s.campaign++;xp(s,60);log(s,'Campaign milestone achieved · '+goals[s.campaign-1].label);}return goals;}
 function lifestyle(s,key){if(key==='home'){if(s.personal.home!=='Rented apartment')return 'Already own a residence.';if(s.cash<25000)return 'Residence costs $25,000.';tx(s,-25000,'Personal residence');s.personal.home='Garden residence';rep(s,'Business',4);}
  else if(key==='office'){if(s.personal.office)return 'Executive office already owned.';if(s.cash<50000)return 'Executive office costs $50,000.';tx(s,-50000,'Executive office');s.personal.office=true;s.skills.management=Math.min(20,skill(s,'management')+1);}
  else if(key==='heir'){if(s.personal.heir)return 'Succession plan already established.';if(s.level<30||netWorth(s)<1e6)return 'Requires level 30 and $1M net worth.';s.personal.heir={name:s.player+' II',specialty:'Investment strategy'};xp(s,150);}check(s);return null;}
-root.Empire={clamp,round,money,short,rng,backgrounds,trees,types,marketKinds,roles,improvements,newGame,city,allLots,owned,getLot,lotCity,skill,value,gross,expenses,payment,flow,payroll,netWorth,cashFlow,title,threshold,xp,spendSkill,quote,negotiate,buy,sell,renovationCost,renovate,lease,changeRent,maxFloors,buildQuote,canBuild,build,rezone,merge,payDebt,refreshMissions,accept,claim,hire,fire,train,faction,resolveEvent,step,expand,rescue,milestone,lifestyle,log,check};
+root.Empire={clamp,round,money,short,rng,backgrounds,trees,types,marketKinds,roles,improvements,newGame,setupMetro,districts,districtAt,districtOf,bounds,districtAdjacent,unlockStatus,unlockDistrict,city,allLots,owned,getLot,lotCity,skill,value,gross,expenses,payment,flow,payroll,netWorth,cashFlow,title,threshold,xp,spendSkill,quote,negotiate,buy,sell,renovationCost,renovate,lease,changeRent,maxFloors,buildQuote,canBuild,build,rezone,merge,payDebt,refreshMissions,accept,claim,hire,fire,train,faction,resolveEvent,step,expand,rescue,milestone,lifestyle,log,check};
 })(typeof window!=='undefined'?window:globalThis);
 
 </script><script>
@@ -204,24 +474,32 @@ function facade(m,x,z,w,d,h,floors,style,type,col,r){
  if(type==='house'){m.roof(x,h+.18,z,w+.55,1.45,d+.55,r()<.6?'#51565b':'#875850');m.box(x+w*.27,h+.7,z-d*.17,.65,1.4,.7,'#a07862');m.box(x,.15,z+d/2+.7,3,.16,1.7,'#b9b2a0');}
  else{m.box(x,h+.18,z,w+.1,.25,d+.1,'#d5d7d2');m.box(x-w*.22,h+.43,z-d*.18,w*.28,.65,d*.32,'#829292');if(type==='office'&&floors>10){m.box(x,h+.38,z,w*.5,1.8,d*.5,shade(col,.8));m.box(x,h+2,z,.12,1.9,.12,'#7c898e');}}
 }
-function cityMesh(c,state,layer,selected,night){
- const m=new Mesh(), r=E.rng(c.seed), side=c.size*B, range=side+200;
- m.flat(side/2-B/2,side/2-B/2,range,range,'#71846e',-.12);
- // river and landscaped riverbank, outside the developed blocks
- m.flat(-24,side/2-B/2,20,side+110,'#397d98',-.05);
- for(let i=0;i<32;i++){const zz=-35+i*(side+70)/32; m.flat(-24+(r()-.5)*8,zz,18+r()*3,.17,'#86b5c3',-.02);}
- m.flat(-10,side/2-B/2,7,side+25,'#5a855d',-.04);
- m.flat(side/2-B/2,side/2-B/2,side+5,side+5,'#4e5558',-.03);
- // road markings on repeatable street segments; sidewalks follow lot edges
- for(let i=-1;i<c.size;i++){let road=i*B+B/2;for(let j=-1;j<c.size*3;j++){let z=j*B/3; m.flat(road,z,.105,2.3,'#d5c898',.015);m.flat(z,road,2.3,.105,'#d5c898',.015);}
- for(let j=0;j<c.size;j++){let u=j*B;for(let k=-2;k<=2;k++){m.flat(road+k*.7,u+7.85,.32,1.25,'#dedfda',.02);m.flat(u+7.85,road+k*.7,1.25,.32,'#dedfda',.02);}}}
- for(let p of c.lots){let x=p.x*B,z=p.z*B,rr=E.rng(c.seed+p.x*131+p.z*761+30), t=E.types[p.type], owned=p.owned||p.mergedTo, selectedLot=selected===p.id;
+function cityMesh(c,state,layer,selected,night,detailTarget,detailRadius){
+ const m=new Mesh(), r=E.rng(c.seed), b=E.bounds(c), width=(b.maxX-b.minX+1)*B,depth=(b.maxZ-b.minZ+1)*B,cx=(b.minX+b.maxX)*B/2,cz=(b.minZ+b.maxZ)*B/2;
+ m.flat(cx,cz,width+240,depth+240,'#71846e',-.14);
+ // Waterfront along the metropolitan boundary, not through the starter neighborhoods.
+ let river=b.minX*B-28;m.flat(river,cz,21,depth+110,'#397d98',-.05);
+ for(let i=0;i<40;i++)m.flat(river+(r()-.5)*8,cz-depth/2+i*(depth+50)/40,18+r()*3,.19,'#86b5c3',-.02);
+ // Dim, visible locked land. Existing streets extend across the boundary when a district unlocks.
+ for(const d of E.districts(c)){
+  let dx=(d.x+(d.w-1)/2)*B,dz=(d.z+(d.h-1)/2)*B,w=d.w*B,h=d.h*B;
+  if(!d.unlocked){m.flat(dx,dz,w-.9,h-.9,'#3f5755',-.045);
+   for(let [ox,oz,ww,dd] of [[0,-h/2+.55,w-1,1.1],[0,h/2-.55,w-1,1.1],[-w/2+.55,0,1.1,h-1],[w/2-.55,0,1.1,h-1]])m.flat(dx+ox,dz+oz,ww,dd,E.districts(c).some(a=>a.unlocked&&E.districtAdjacent(a,d))?'#bea16b':'#657c74',.018);
+   for(let k=1;k<d.w;k++)m.flat(dx-w/2+k*B,dz,.22,h-2,'#546b64',.008);
+   for(let k=1;k<d.h;k++)m.flat(dx,dz-h/2+k*B,w-2,.22,'#546b64',.008);
+   continue;
+  }
+  m.flat(dx,dz,w+.2,h+.2,'#4c5558',-.025);
+  for(let x=d.x-1;x<d.x+d.w;x++)for(let z=d.z;z<d.z+d.h;z++)for(let k=-1;k<=1;k++)m.flat(x*B+B/2,z*B+k*6.2,.13,2.6,'#d6c79d',.025);
+  for(let z=d.z-1;z<d.z+d.h;z++)for(let x=d.x;x<d.x+d.w;x++)for(let k=-1;k<=1;k++)m.flat(x*B+k*6.2,z*B+B/2,2.6,.13,'#d6c79d',.025);
+ }
+ for(let p of c.lots){let x=p.x*B,z=p.z*B,rr=E.rng(c.seed+p.x*131+p.z*761+30), t=E.types[p.type], owned=p.owned||p.mergedTo&&E.getLot(state,p.mergedTo)?.owned, selectedLot=selected===p.id,near=!detailTarget||Math.hypot(x-detailTarget[0],z-detailTarget[2])<detailRadius||selectedLot;
  let land=p.type==='park'?'#80a376':p.type==='land'?'#a3ad79':'#a8ada2';
  m.box(x,.005,z,15.9,.18,15.9,'#b9bcb3');m.flat(x,z,14.9,14.9,land,.205);
  if(layer==='zoning')m.flat(x,z,14.8,14.8,({Residential:'#76ac81',Commercial:'#719ab6','Mixed-use':'#9c82b6',Industrial:'#c5a474',Public:'#458b59'})[p.zone]||land,.22);
  if(layer==='value'||layer==='demand'){let v=layer==='value'?E.clamp(E.value(state,p)/320000,0,1):p.desirability/100;m.flat(x,z,14.8,14.8,[.18+v*.65,.5+v*.32,.56-v*.36],.22);}
- if(owned||p.listed&&layer==='deals'||selectedLot){let col=selectedLot?'#f7e1a3':owned?'#2bd8b3':'#e6b665';for(let [dx,dz,w,d] of [[0,-7.55,15.4,.25],[0,7.55,15.4,.25],[-7.55,0,.25,15.4],[7.55,0,.25,15.4]])m.flat(x+dx,z+dz,w,d,col,.26);}
- if(p.mergedTo){m.flat(x,z,12,12,'#83c3aa',.23);continue;}
+ if(owned||p.listed&&layer==='deals'||selectedLot){let col=selectedLot?'#ffe6a0':owned?'#31efb0':'#e6b665',lw=(owned||selectedLot)?.64:.30;for(let [dx,dz,w,d] of [[0,-7.5,15.5,lw],[0,7.5,15.5,lw],[-7.5,0,lw,15.5],[7.5,0,lw,15.5]])m.flat(x+dx,z+dz,w,d,col,.30);if(owned)m.flat(x,z,14.8,14.8,'#55a68a',.235);}
+ if(p.mergedTo){m.flat(x,z,12,12,owned?'#83c3aa':'#919a84',.24);continue;}
  if(p.project?.kind==='build'){
   let progress=E.clamp((state.day-p.project.start)/(p.project.end-p.project.start),.025,1);
   m.flat(x,z,13.5,13.5,'#7f7868',.24);
@@ -233,16 +511,17 @@ function cityMesh(c,state,layer,selected,night){
   for(let dx of [-6.7,6.7])for(let dz of [-6.7,6.7])m.box(x+dx,.2,z+dz,.35,.85,.35,'#dfba69');
  }else if(p.type==='park'){
   m.flat(x,z,2,14,'#c5bd9e',.25);m.flat(x,z,14,2,'#c5bd9e',.25);if(rr()<.5){m.box(x,.2,z,3.4,.13,3.4,'#d3d5c8');m.flat(x,z,2.7,2.7,'#4c9cad',.35);}
-  for(let i=0;i<9;i++){let xx=x+(rr()-.5)*12,zz=z+(rr()-.5)*12;if(Math.abs(xx-x)>1.5&&Math.abs(zz-z)>1.5)m.tree(xx,zz,1.7+rr()*1.6,rr);}
+  for(let i=0;i<(near?9:3);i++){let xx=x+(rr()-.5)*12,zz=z+(rr()-.5)*12;if(Math.abs(xx-x)>1.5&&Math.abs(zz-z)>1.5)m.tree(xx,zz,1.7+rr()*1.6,rr);}
  }else if(p.type==='land'){for(let i=0;i<3;i++)m.tree(x+(rr()-.5)*12,z+(rr()-.5)*12,.9+rr()*.9,rr);m.flat(x,z+5.1,7,2,'#b3aa8e',.24);}
  else{
   let w=p.type==='house'?6+rr()*2:9+rr()*4,d=p.type==='house'?7+rr()*2:9+rr()*3,h=Math.max(1.8,p.floors*(p.type==='house'?1.5:1.4)),bx=x+(rr()-.5)*(p.type==='house'?2.6:1.3),bz=z-1.2+(rr()-.5)*1.3;
   let col=shade(styles[p.style]||colorByType[p.type]||'#c4bdb1',.86+rr()*.21);
-  if(p.condition<55)col=shade(col,.82);
+  if(p.condition<55)col=shade(col,.82);if(layer==='owned'&&!owned&&!selectedLot)col=shade(col,.66);
   // ground-level gardens, driveway, retail plaza
   if(p.type==='house'){m.flat(bx,bz+d/2+2.5,2.2,4.5,'#c5c8bd',.25);m.flat(x+5.5,z+2.5,2.6,8,'#a5aba6',.24);m.tree(x-5.5,z+5.5,2.2+rr(),rr);if(rr()<.7)m.tree(x+5.7,z-5.5,2.1,rr);m.box(x-4.7,.23,z+.5,1.4,.27,.7,'#7e9867');}
   else {m.flat(x,z+5.6,13,3.2,'#858e8d',.23);for(let j=0;j<4;j++)m.flat(x-4.8+j*3.05,z+5.7,.12,2.6,'#d3d8d0',.24);if(p.type==='retail'||p.type==='mixed')m.box(bx,.35,bz+d/2+.35,w*.87,1.7,.9,'#9a9688');}
-  facade(m,bx,bz,w,d,h,p.floors,p.style,p.type,col,rr);
+  if(near)facade(m,bx,bz,w,d,h,p.floors,p.style,p.type,col,rr);else{m.box(bx,.18,bz,w,h,d,col,'#9ca9a5');if(p.type==='house')m.roof(bx,h+.18,bz,w+.55,1.45,d+.55,'#51565b');}
+  if(owned||selectedLot){let roofY=h+(p.type==='house'?1.68:.55)+(p.type==='office'&&p.floors>10?2.1:0);let tint=selectedLot?'#ffda77':'#37e6a7';m.box(bx,roofY,bz,Math.max(2.2,w*.42),.32,Math.max(1.7,d*.4),tint);for(let [xx,zz] of [[x-7,z-7],[x+7,z-7],[x-7,z+7],[x+7,z+7]])m.box(xx,.24,zz,.38,1.4,.38,tint);}
   if(p.project?.kind==='renovation'){for(let i=0;i<4;i++)m.box(x-5+i*3,.22,z+6.4,.6,.9,.6,'#efb95f');}
  }
  // street furniture and trees only in some parcels to keep mesh lightweight
@@ -260,31 +539,65 @@ function interiorMesh(p){let m=new Mesh();m.flat(0,0,13,12,'#ad8f72',.04);for(le
  if(p.condition<60){for(let i=0;i<6;i++)m.flat(-5+i*2,3+.35*(i%2),.6,.35,'#766a5b',.08);}return m;
 }
 const vs='attribute vec3 pos;attribute vec3 nor;attribute vec3 color;uniform mat4 vp;uniform vec3 eye;varying vec3 vColor;varying float dist;uniform float night;void main(){gl_Position=vp*vec4(pos,1.0);float lam=max(0.0,dot(normalize(nor),normalize(vec3(-0.55,0.85,-0.3))));vColor=color*(0.65+0.43*lam)*(1.0-night*0.58);dist=length(pos-eye);}';
-const fs='precision mediump float;varying vec3 vColor;varying float dist;uniform vec3 fog;void main(){float a=smoothstep(155.0,580.0,dist);gl_FragColor=vec4(mix(vColor,fog,a*0.83),1.0);}';
+const fs='precision mediump float;varying vec3 vColor;varying float dist;uniform vec3 fog;void main(){float a=smoothstep(340.0,1700.0,dist);gl_FragColor=vec4(mix(vColor,fog,a*0.83),1.0);}';
 function shader(gl,type,src){let a=gl.createShader(type);gl.shaderSource(a,src);gl.compileShader(a);if(!gl.getShaderParameter(a,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(a));return a;}
+function parcelHeight(p,state){
+ if(p.project?.kind==='build')return Math.max(.45,p.project.floors*1.35*E.clamp((state.day-p.project.start)/(p.project.end-p.project.start),.025,1));
+ if(!p.floors)return .28;return Math.max(1.8,p.floors*(p.type==='house'?1.5:1.4))+(p.type==='house'?1.7:p.type==='office'&&p.floors>10?2.5:.65);
+}
+function rayBox(o,d,min,max){let near=0,far=Infinity;for(let i=0;i<3;i++){if(Math.abs(d[i])<1e-7){if(o[i]<min[i]||o[i]>max[i])return Infinity;continue;}let a=(min[i]-o[i])/d[i],b=(max[i]-o[i])/d[i];near=Math.max(near,Math.min(a,b));far=Math.min(far,Math.max(a,b));if(far<near)return Infinity;}return near;}
 class World{
- constructor(canvas,onSelect){this.canvas=canvas;this.onSelect=onSelect;this.mode='orbit';this.layer='deals';this.selected=null;this.distance=185;this.azimuth=-.73;this.elev=.72;this.target=[90,0,90];this.yaw=0;this.pitch=-.04;this.pos=[30,1.65,30];this.keys={};this.drag=null;this.night=0;this.city=null;this.state=null;this.last=0;this.frame=0;this.cars=[];this.tryInit();this.bind();requestAnimationFrame(t=>this.loop(t));}
+ constructor(canvas,onSelect,onDistrict){this.canvas=canvas;this.onSelect=onSelect;this.onDistrict=onDistrict;this.labels=document.getElementById('worldLabels');this.labelNodes=new Map();this.signature='';this.mode='orbit';this.layer='deals';this.selected=null;this.distance=185;this.azimuth=-.73;this.elev=.72;this.target=[90,0,90];this.yaw=0;this.pitch=-.04;this.pos=[30,1.65,30];this.keys={};this.drag=null;this.night=0;this.city=null;this.state=null;this.last=0;this.frame=0;this.cars=[];this.tryInit();this.bind();requestAnimationFrame(t=>this.loop(t));}
  tryInit(){let gl=this.canvas.getContext('webgl',{antialias:true,alpha:false,preserveDrawingBuffer:false});if(!gl){this.fallback=true;this.ctx=this.canvas.getContext('2d');return;}this.gl=gl;let program=gl.createProgram();gl.attachShader(program,shader(gl,gl.VERTEX_SHADER,vs));gl.attachShader(program,shader(gl,gl.FRAGMENT_SHADER,fs));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program);this.p=program;this.loc={};for(let key of ['pos','nor','color'])this.loc[key]=gl.getAttribLocation(program,key);for(let key of ['vp','eye','fog','night'])this.loc[key]=gl.getUniformLocation(program,key);this.buffer=gl.createBuffer();this.dynamic=gl.createBuffer();gl.enable(gl.DEPTH_TEST);gl.clearDepth(1);}
  resize(){let a=this.canvas.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,1.35),w=Math.max(1,Math.round(a.width*d)),h=Math.max(1,Math.round(a.height*d));if(this.canvas.width!==w||this.canvas.height!==h){this.canvas.width=w;this.canvas.height=h;}if(this.gl)this.gl.viewport(0,0,w,h);}
- set(state,c,selected,layer){let changed=!this.city||this.city.id!==c.id||this.city.size!==c.size;this.state=state;this.city=c;this.selected=selected;this.layer=layer||this.layer;if(changed){this.target=[(c.size-1)*B/2,0,(c.size-1)*B/2];this.distance=c.size*B*1.03;this.cars=Array.from({length:Math.min(30,c.size*3)},(_,i)=>({x:0,z:0,lane:i%c.size,dir:i%2?1:-1,axis:i%3?0:1,t:i*18,speed:5+i%5,color:['#d7d7d0','#6c8997','#a75949','#36515b','#d5ac63'][i%5]}));}this.rebuild();}
- rebuild(){if(!this.city||this.fallback)return;let m=this.mode==='interior'&&this.selected?interiorMesh(E.getLot(this.state,this.selected)):cityMesh(this.city,this.state,this.layer,this.selected,this.night);let gl=this.gl;gl.bindBuffer(gl.ARRAY_BUFFER,this.buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(m.a),gl.STATIC_DRAW);this.count=m.a.length/9;}
- modeTo(mode){if(mode==='interior'&&!this.selected)return;this.mode=mode;if(mode==='street'){let p=E.getLot(this.state,this.selected);if(p)this.pos=[p.x*B,1.75,p.z*B+9.6];else this.pos=[10,1.75,10];this.yaw=Math.PI;this.pitch=0;}if(mode==='interior'){this.pos=[0,1.65,5.2];this.yaw=Math.PI;this.pitch=-.04;}this.rebuild();}
- focus(p){if(!p)return;this.target=[p.x*B,0,p.z*B];this.distance=Math.min(this.distance,90);if(this.mode==='street'){this.pos=[p.x*B,1.75,p.z*B+9.6];this.yaw=Math.PI;}else if(this.mode==='interior')this.modeTo('orbit');}
- reset(){if(!this.city)return;this.target=[(this.city.size-1)*B/2,0,(this.city.size-1)*B/2];this.distance=this.city.size*B*1.03;this.azimuth=-.73;this.elev=.72;this.modeTo('orbit');}
- bind(){let el=this.canvas;el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);this.drag={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,button:e.button};});el.addEventListener('pointermove',e=>{if(!this.drag)return;let dx=e.clientX-this.drag.x,dy=e.clientY-this.drag.y;this.drag.x=e.clientX;this.drag.y=e.clientY;if(this.mode==='orbit'){if(e.shiftKey||this.drag.button===2){let f=this.distance*.002;this.target[0]-=(dx*Math.cos(this.azimuth)+dy*Math.sin(this.azimuth))*f;this.target[2]+=(dx*Math.sin(this.azimuth)-dy*Math.cos(this.azimuth))*f;}else{this.azimuth-=dx*.007;this.elev=E.clamp(this.elev+dy*.006,.22,1.35);}}else{this.yaw-=dx*.004;this.pitch=E.clamp(this.pitch-dy*.004,-1.2,1.2);}});el.addEventListener('pointerup',e=>{let d=this.drag;this.drag=null;if(d&&Math.hypot(e.clientX-d.sx,e.clientY-d.sy)<5)this.pick(e);});el.addEventListener('contextmenu',e=>e.preventDefault());el.addEventListener('wheel',e=>{e.preventDefault();if(this.mode==='orbit')this.distance=E.clamp(this.distance*Math.exp(e.deltaY*.001),23,600);else this.pos=add(this.pos,mul([Math.sin(this.yaw),0,Math.cos(this.yaw)],-e.deltaY*.015));},{passive:false});window.addEventListener('keydown',e=>{if(['INPUT','SELECT','TEXTAREA','BUTTON'].includes(document.activeElement?.tagName))return;if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].includes(e.key.toLowerCase())){this.keys[e.key.toLowerCase()]=true;if(this.mode!=='orbit')e.preventDefault();}});window.addEventListener('keyup',e=>delete this.keys[e.key.toLowerCase()]);window.addEventListener('blur',()=>this.keys={});}
- pick(e){if(!this.city||this.mode==='interior')return;let rect=this.canvas.getBoundingClientRect();if(this.fallback){let x=Math.floor((e.clientX-rect.left)/rect.width*this.city.size),z=Math.floor((e.clientY-rect.top)/rect.height*this.city.size);let p=this.city.lots.find(p=>p.x===x&&p.z===z);if(p)this.onSelect(p);return;}if(!this.vp)return;let best=null,bd=Infinity;for(let p of this.city.lots){let v=transform(this.vp,[p.x*B,Math.min(p.floors*1.4,.8+p.floors*.9),p.z*B]);if(v[3]<=0)continue;let sx=(v[0]/v[3]*.5+.5)*rect.width+rect.left,sy=(-v[1]/v[3]*.5+.5)*rect.height+rect.top,d=Math.hypot(sx-e.clientX,sy-e.clientY);if(d<bd){best=p;bd=d;}}if(best&&bd<Math.max(28,rect.width/this.city.size*.85))this.onSelect(best);}
+ set(state,c,selected,layer){let changed=!this.city||this.city.id!==c.id||this.state!==state;this.state=state;this.city=c;this.selected=selected;this.layer=layer||this.layer;if(changed){this.target=[90,0,90];this.distance=205;this.cars=Array.from({length:30},(_,i)=>({lane:i%10,dir:i%2?1:-1,axis:i%3?0:1,t:i*18,speed:5+i%5,color:['#d7d7d0','#6c8997','#a75949','#36515b','#d5ac63'][i%5]}));}this.rebuild();this.refreshLabels();}
+ rebuild(){if(!this.city||this.fallback)return;let target=this.mode==='street'?this.pos:this.target,rad=this.mode==='street'?100:Math.min(220,Math.max(105,this.distance*.85));this.meshTarget=target.slice();this.meshRadius=rad;let p=E.getLot(this.state,this.selected),m=this.mode==='interior'&&p?interiorMesh(p):cityMesh(this.city,this.state,this.layer,this.selected,this.night,target,rad);let gl=this.gl;gl.bindBuffer(gl.ARRAY_BUFFER,this.buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(m.a),gl.STATIC_DRAW);this.count=m.a.length/9;}
+ refreshLabels(){
+  if(!this.labels||!this.city)return;
+  const list=this.city.lots.filter(p=>p.owned&&!p.mergedTo).map(p=>({key:'p:'+p.id,id:p.id,label:p.id===this.selected?'● OWNED · SELECTED':'● OWNED',title:p.address,kind:'owned'}));
+  for(const d of E.districts(this.city)){if(!d.unlocked&&E.districts(this.city).some(a=>a.unlocked&&E.districtAdjacent(a,d)))list.push({key:'d:'+d.id,id:d.id,label:'🔒 '+d.name.split(' · ')[0],title:d.name+' · '+E.money(d.cost),kind:'locked'});}
+  const selected=E.getLot(this.state,this.selected);if(selected&&!selected.owned)list.unshift({key:'s:'+selected.id,id:selected.id,label:'SELECTED',title:selected.address,kind:'selected'});
+  const sig=list.map(x=>x.key).join('|')+'|'+this.selected;
+  if(sig===this.signature)return;this.signature=sig;this.labels.replaceChildren();this.labelNodes.clear();
+  for(const item of list){let b=document.createElement('button');b.className='world-label '+item.kind;b.title=item.title;b.setAttribute('aria-label',item.title);b.textContent=item.label;b.addEventListener('click',()=>{if(item.kind!=='locked'){let p=E.getLot(this.state,item.id);if(p)this.onSelect(p);}else this.onDistrict?.(E.districts(this.city).find(d=>d.id===item.id));});this.labels.append(b);this.labelNodes.set(item.key,{...item,el:b});}
+ }
+ positionLabels(){
+  if(!this.labels)return;const rect=this.canvas.getBoundingClientRect(),width=rect.width,height=rect.height;let displayed=0;
+  for(const item of this.labelNodes.values()){let pos;if(item.kind!=='locked'){let p=E.getLot(this.state,item.id);if(p)pos=[p.x*B,parcelHeight(p,this.state)+1.6,p.z*B];}else{let d=E.districts(this.city).find(d=>d.id===item.id);if(d)pos=[(d.x+(d.w-1)/2)*B,1.2,(d.z+(d.h-1)/2)*B];}
+   let show=!!(pos&&this.mode==='orbit'&&!this.fallback&&this.vp);if(show){let v=transform(this.vp,pos),x=(v[0]/v[3]*.5+.5)*width,y=(-v[1]/v[3]*.5+.5)*height;show=v[3]>0&&x>22&&x<width-22&&y>70&&y<height-32&&(item.kind!=='locked'?displayed<36:this.distance>160&&displayed<44);if(show){item.el.style.left=x+'px';item.el.style.top=y+'px';displayed++;}}
+   item.el.style.display=show?'':'none';
+  }
+ }
+ modeTo(mode){if(mode==='interior'&&!this.selected)return;this.mode=mode;if(mode==='street'){let p=E.getLot(this.state,this.selected);if(p)this.pos=[p.x*B,1.75,p.z*B+9.6];else this.pos=[10,1.75,10];this.yaw=Math.PI;this.pitch=0;}if(mode==='interior'){this.pos=[0,1.65,5.2];this.yaw=Math.PI;this.pitch=-.04;}this.rebuild();this.positionLabels();}
+ focus(p){if(!p)return;this.target=[p.x*B,0,p.z*B];this.distance=75;if(this.mode==='street'){this.pos=[p.x*B,1.75,p.z*B+9.6];this.yaw=Math.PI;}else if(this.mode==='interior')this.modeTo('orbit');this.rebuild();}
+ focusDistrict(d){if(!d)return;this.mode='orbit';this.target=[(d.x+(d.w-1)/2)*B,0,(d.z+(d.h-1)/2)*B];this.distance=d.id==='core'?205:142;this.rebuild();}
+ reset(){if(!this.city)return;this.target=[90,0,90];this.distance=205;this.azimuth=-.73;this.elev=.72;this.modeTo('orbit');}
+ metro(){if(!this.city)return;const b=E.bounds(this.city);this.target=[(b.minX+b.maxX)*B/2,0,(b.minZ+b.maxZ)*B/2];this.distance=Math.max((b.maxX-b.minX+1)*B,(b.maxZ-b.minZ+1)*B)*1.48;this.elev=1.20;this.modeTo('orbit');}
+ bind(){let el=this.canvas;el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);this.drag={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,button:e.button};});el.addEventListener('pointermove',e=>{if(!this.drag)return;let dx=e.clientX-this.drag.x,dy=e.clientY-this.drag.y;this.drag.x=e.clientX;this.drag.y=e.clientY;if(this.mode==='orbit'){if(e.shiftKey||this.drag.button===2){let f=this.distance*.002;this.target[0]-=(dx*Math.cos(this.azimuth)+dy*Math.sin(this.azimuth))*f;this.target[2]+=(dx*Math.sin(this.azimuth)-dy*Math.cos(this.azimuth))*f;}else{this.azimuth-=dx*.007;this.elev=E.clamp(this.elev+dy*.006,.22,1.35);}}else{this.yaw-=dx*.004;this.pitch=E.clamp(this.pitch-dy*.004,-1.2,1.2);}});el.addEventListener('pointerup',e=>{let d=this.drag;this.drag=null;if(d&&Math.hypot(e.clientX-d.sx,e.clientY-d.sy)<5)this.pick(e);});el.addEventListener('contextmenu',e=>e.preventDefault());el.addEventListener('wheel',e=>{e.preventDefault();if(this.mode==='orbit')this.distance=E.clamp(this.distance*Math.exp(e.deltaY*.001),23,2400);else this.pos=add(this.pos,mul([Math.sin(this.yaw),0,Math.cos(this.yaw)],-e.deltaY*.015));},{passive:false});window.addEventListener('keydown',e=>{if(['INPUT','SELECT','TEXTAREA','BUTTON'].includes(document.activeElement?.tagName))return;if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].includes(e.key.toLowerCase())){this.keys[e.key.toLowerCase()]=true;if(this.mode!=='orbit')e.preventDefault();}});window.addEventListener('keyup',e=>delete this.keys[e.key.toLowerCase()]);window.addEventListener('blur',()=>this.keys={});}
+ pick(e){
+  if(!this.city||this.mode==='interior')return;const rect=this.canvas.getBoundingClientRect(),b=E.bounds(this.city),selectAt=(x,z)=>{let p=this.city.lots.find(p=>p.x===x&&p.z===z);if(p)this.onSelect(p);else{let d=E.districtAt(this.city,x,z);if(d&&!d.unlocked)this.onDistrict?.(d);}};
+  if(this.fallback){selectAt(b.minX+Math.floor((e.clientX-rect.left)/rect.width*(b.maxX-b.minX+1)),b.minZ+Math.floor((e.clientY-rect.top)/rect.height*(b.maxZ-b.minZ+1)));return;}
+  if(!this.eye||!this.look)return;
+  const forward=norm(sub(this.look,this.eye)),right=norm(cross(forward,[0,1,0])),up=cross(right,forward),tan=Math.tan((this.mode==='orbit'?.74:1.10)/2),nx=(2*(e.clientX-rect.left)/rect.width-1)*tan*(rect.width/rect.height),ny=(1-2*(e.clientY-rect.top)/rect.height)*tan,ray=norm(add(add(forward,mul(right,nx)),mul(up,ny)));
+  let best=null,bestT=Infinity;
+  for(const p of this.city.lots){if(p.mergedTo||!p.floors&&!p.project)continue;let r=E.rng(this.city.seed+p.x*131+p.z*761+30),w=p.type==='house'?6+r()*2:9+r()*4,d=p.type==='house'?7+r()*2:9+r()*3,bx=p.x*B+(r()-.5)*(p.type==='house'?2.6:1.3),bz=p.z*B-1.2+(r()-.5)*1.3;if(p.project?.kind==='build'){w=10;d=10;bx=p.x*B;bz=p.z*B;}let t=rayBox(this.eye,ray,[bx-w/2-.3,.12,bz-d/2-.3],[bx+w/2+.3,parcelHeight(p,this.state),bz+d/2+.3]);if(t<bestT){bestT=t;best=p;}}
+  if(best&&Number.isFinite(bestT)){this.onSelect(best);return;}
+  if(ray[1]<-.001){let t=(.22-this.eye[1])/ray[1];if(t>=0){let px=this.eye[0]+ray[0]*t,pz=this.eye[2]+ray[2]*t;selectAt(Math.round(px/B),Math.round(pz/B));}}
+ }
  drawBuffer(buffer,count){let gl=this.gl;gl.bindBuffer(gl.ARRAY_BUFFER,buffer);for(let [k,off] of [['pos',0],['nor',12],['color',24]]){gl.enableVertexAttribArray(this.loc[k]);gl.vertexAttribPointer(this.loc[k],3,gl.FLOAT,false,36,off);}gl.drawArrays(gl.TRIANGLES,0,count);}
- traffic(dt){let m=new Mesh(), max=this.city.size*B-10;for(let car of this.cars){car.t=(car.t+dt*car.speed)%max;let a=car.lane*B+10+(car.dir>0?1.3:-1.3),b=car.dir>0?car.t-8:max-car.t-8;let x=car.axis?a:b,z=car.axis?b:a,w=car.axis?1.06:2.25,d=car.axis?2.25:1.06;m.box(x,.12,z,w,.49,d,car.color);m.box(x,.61,z,w*.72,.36,d*.63,'#354e59');}
- if(this.mode==='street')for(let i=0;i<14;i++){let z=((i*11+this.frame*.012)%max)-8,x=(i%this.city.size)*B+7; m.box(x,.2,z,.34,.82,.33,['#41677b','#b78053','#6f756a'][i%3]);m.box(x,.99,z,.28,.28,.28,'#c5a88c');}
+ traffic(dt){let m=new Mesh(), max=10*B-10;for(let car of this.cars){car.t=(car.t+dt*car.speed)%max;let a=car.lane*B+10+(car.dir>0?1.3:-1.3),b=car.dir>0?car.t-8:max-car.t-8;let x=car.axis?a:b,z=car.axis?b:a,w=car.axis?1.06:2.25,d=car.axis?2.25:1.06;m.box(x,.12,z,w,.49,d,car.color);m.box(x,.61,z,w*.72,.36,d*.63,'#354e59');}
+ if(this.mode==='street')for(let i=0;i<14;i++){let z=((i*11+this.frame*.012)%max)-8,x=(i%10)*B+7; m.box(x,.2,z,.34,.82,.33,['#41677b','#b78053','#6f756a'][i%3]);m.box(x,.99,z,.28,.28,.28,'#c5a88c');}
  return m;}
- loop(t){let dt=Math.min(.05,(t-this.last)/1000||.016);this.last=t;this.frame++;this.resize();if(this.city){
- if(this.mode!=='orbit'){let f=[Math.sin(this.yaw),0,Math.cos(this.yaw)],r=[Math.cos(this.yaw),0,-Math.sin(this.yaw)],d=[0,0,0],k=this.keys;if(k.w||k.arrowup)d=add(d,f);if(k.s||k.arrowdown)d=sub(d,f);if(k.d||k.arrowright)d=add(d,r);if(k.a||k.arrowleft)d=sub(d,r);let next=add(this.pos,mul(norm(d),dt*5));if(this.mode==='interior'){next[0]=E.clamp(next[0],-6,6);next[2]=E.clamp(next[2],-5.6,5.7);}else{let max=this.city.size*B-9;next[0]=E.clamp(next[0],-9,max);next[2]=E.clamp(next[2],-9,max);let p=this.city.lots.find(p=>p.x===Math.round(next[0]/B)&&p.z===Math.round(next[2]/B));if(p&&p.floors&&p.type!=='park'&&Math.abs(next[0]-p.x*B)<5.2&&Math.abs(next[2]-p.z*B)<5.2)next=this.pos;}this.pos=next;}
+ loop(t){let dt=Math.min(.05,(t-this.last)/1000||.016);this.last=t;this.frame++;if(!this.canvas.offsetWidth||!this.canvas.offsetHeight){requestAnimationFrame(x=>this.loop(x));return;}this.resize();if(this.city){
+ if(this.mode!=='orbit'){let f=[Math.sin(this.yaw),0,Math.cos(this.yaw)],r=[Math.cos(this.yaw),0,-Math.sin(this.yaw)],d=[0,0,0],k=this.keys;if(k.w||k.arrowup)d=add(d,f);if(k.s||k.arrowdown)d=sub(d,f);if(k.d||k.arrowright)d=add(d,r);if(k.a||k.arrowleft)d=sub(d,r);let next=add(this.pos,mul(norm(d),dt*5));if(this.mode==='interior'){next[0]=E.clamp(next[0],-6,6);next[2]=E.clamp(next[2],-5.6,5.7);}else{let b=E.bounds(this.city);next[0]=E.clamp(next[0],b.minX*B-9,b.maxX*B+9);next[2]=E.clamp(next[2],b.minZ*B-9,b.maxZ*B+9);let district=E.districtAt(this.city,Math.round(next[0]/B),Math.round(next[2]/B));if(!district?.unlocked)next=this.pos;let p=this.city.lots.find(p=>p.x===Math.round(next[0]/B)&&p.z===Math.round(next[2]/B));if(p&&p.floors&&p.type!=='park'&&Math.abs(next[0]-p.x*B)<5.2&&Math.abs(next[2]-p.z*B)<5.2)next=this.pos;}this.pos=next;}
  if(this.fallback)this.drawFallback();else{
  let eye,target;if(this.mode==='orbit'){eye=add(this.target,[this.distance*Math.cos(this.elev)*Math.sin(this.azimuth),this.distance*Math.sin(this.elev),this.distance*Math.cos(this.elev)*Math.cos(this.azimuth)]);target=this.target;}else{eye=this.pos;target=add(eye,[Math.sin(this.yaw)*Math.cos(this.pitch),Math.sin(this.pitch),Math.cos(this.yaw)*Math.cos(this.pitch)]);}
- let gl=this.gl,fog=this.night?[.12,.19,.24]:[.66,.78,.84];this.vp=matmul(perspective(this.mode==='orbit'?.74:1.10,this.canvas.width/this.canvas.height,.1,850),lookAt(eye,target));gl.clearColor(...fog,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(this.p);gl.uniformMatrix4fv(this.loc.vp,false,this.vp);gl.uniform3fv(this.loc.eye,eye);gl.uniform3fv(this.loc.fog,fog);gl.uniform1f(this.loc.night,this.night);this.drawBuffer(this.buffer,this.count||0);
+ let gl=this.gl,fog=this.night?[.12,.19,.24]:[.66,.78,.84];this.eye=eye;this.look=target;this.vp=matmul(perspective(this.mode==='orbit'?.74:1.10,this.canvas.width/this.canvas.height,.1,3500),lookAt(eye,target));gl.clearColor(...fog,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(this.p);gl.uniformMatrix4fv(this.loc.vp,false,this.vp);gl.uniform3fv(this.loc.eye,eye);gl.uniform3fv(this.loc.fog,fog);gl.uniform1f(this.loc.night,this.night);this.drawBuffer(this.buffer,this.count||0);
  if(this.mode!=='interior'){let m=this.traffic(dt);gl.bindBuffer(gl.ARRAY_BUFFER,this.dynamic);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(m.a),gl.DYNAMIC_DRAW);this.drawBuffer(this.dynamic,m.a.length/9);}
- }}requestAnimationFrame(x=>this.loop(x));}
- drawFallback(){let ctx=this.ctx;if(!ctx)return;let w=this.canvas.width,h=this.canvas.height,n=this.city.size;ctx.fillStyle='#293f42';ctx.fillRect(0,0,w,h);let cw=w/n,ch=h/n;for(let p of this.city.lots){ctx.fillStyle=p.owned?'#2bbd9f':p.listed?'#b99956':E.types[p.type].color;ctx.fillRect(p.x*cw+3,p.z*ch+3,cw-6,ch-6);ctx.fillStyle='#142e34';ctx.font='11px sans-serif';ctx.fillText(p.type,p.x*cw+7,p.z*ch+15);if(p.id===this.selected){ctx.strokeStyle='#fff';ctx.strokeRect(p.x*cw+3,p.z*ch+3,cw-6,ch-6);}}}
+ }if(this.frame%5===0)this.positionLabels();if(this.frame%35===0&&!this.drag&&!this.fallback&&this.mode!=='interior'){let q=this.mode==='street'?this.pos:this.target;if(this.meshTarget&&Math.hypot(q[0]-this.meshTarget[0],q[2]-this.meshTarget[2])>60)this.rebuild();}}requestAnimationFrame(x=>this.loop(x));}
+ drawFallback(){let ctx=this.ctx;if(!ctx)return;let w=this.canvas.width,h=this.canvas.height,b=E.bounds(this.city),cw=w/(b.maxX-b.minX+1),ch=h/(b.maxZ-b.minZ+1);ctx.fillStyle='#293f42';ctx.fillRect(0,0,w,h);for(let d of E.districts(this.city)){if(d.unlocked)continue;ctx.fillStyle='#455a57';ctx.fillRect((d.x-b.minX)*cw+1,(d.z-b.minZ)*ch+1,d.w*cw-2,d.h*ch-2);ctx.strokeStyle=E.districts(this.city).some(a=>a.unlocked&&E.districtAdjacent(a,d))?'#c9aa6b':'#617774';ctx.strokeRect((d.x-b.minX)*cw+1,(d.z-b.minZ)*ch+1,d.w*cw-2,d.h*ch-2);if(cw>14){ctx.fillStyle='#d4ddcf';ctx.font='10px sans-serif';ctx.fillText(d.name.split(' · ')[0],(d.x-b.minX+.18)*cw,(d.z-b.minZ+.65)*ch);}}
+ for(let p of this.city.lots){const x=(p.x-b.minX)*cw,z=(p.z-b.minZ)*ch;ctx.fillStyle=p.owned?'#2ee7aa':p.listed?'#b99956':E.types[p.type].color;ctx.fillRect(x+1,z+1,cw-2,ch-2);if(cw>28){ctx.fillStyle='#142e34';ctx.font='10px sans-serif';ctx.fillText(p.owned?'OWN':p.type.slice(0,4),x+4,z+12);}if(p.id===this.selected){ctx.strokeStyle='#fff2b4';ctx.lineWidth=2;ctx.strokeRect(x+1,z+1,cw-2,ch-2);}}}
+
 }
 root.EmpireWorld=World;
 })(window);
@@ -294,9 +607,9 @@ root.EmpireWorld=World;
 (function(){
 'use strict';
 const E=window.Empire,$=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),fmt=E.money,short=E.short,sgn=v=>v>=0?'positive':'negative',tag=(v,c='light')=>'<span class="tag '+c+'">'+esc(v)+'</span>';
-let state=null,selected=null,view='city',layer='deals',tree='realEstate',world=null,modalType='',background=0,lastSave=0,db=null,toastTimer,filter='all',draft=null;
-const nav=[['city','▦','City'],['deals','⌂','Listings'],['portfolio','▤','Portfolio'],['contracts','✦','Missions'],['skills','◇','Skills'],['company','▥','Company'],['finance','＄','Finance'],['regions','◈','Regions'],['relations','◎','Influence'],['news','≡','News']];
-const layerList=[['deals','Deals'],['owned','Owned'],['zoning','Zoning'],['value','Value'],['demand','Demand']];
+let state=null,selected=null,view='city',layer='deals',tree='realEstate',world=null,modalType='',background=0,lastSave=0,db=null,toastTimer,filter='all',draft=null,propertyTab='overview',districtSelected='core',pageIndex=0,subpage={},skillTier=0,searchTerm='';
+const nav=[['city','▦','City'],['regions','◈','Districts'],['deals','⌂','Listings'],['portfolio','▤','Portfolio'],['contracts','✦','Missions'],['skills','◇','Skills'],['company','▥','Company'],['finance','＄','Finance'],['relations','◎','Influence'],['news','≡','News']];
+const layerList=[['deals','Deals'],['owned','Ownership'],['zoning','Zoning'],['value','Value'],['demand','Demand']];
 const icon={house:'⌂',apartments:'▥',office:'▥',retail:'▤',warehouse:'▱',hotel:'▥',mixed:'▦',land:'◇',park:'✳'};
 function button(label,act,v='',cls='',disabled=false){return '<button class="'+cls+'" data-act="'+act+'" data-v="'+esc(v)+'" '+(disabled?'disabled':'')+'>'+esc(label)+'</button>';}
 function stat(label,val,cls=''){return '<div class="stat"><span>'+esc(label)+'</span><strong class="'+cls+'">'+esc(val)+'</strong></div>';}
@@ -311,11 +624,11 @@ function openModal(html,type='normal',wide=false,close=true){modalType=type;$('m
 function closeModal(){modalType='';$('modal').classList.add('hidden');$('modal').innerHTML='';}
 function openDB(){return new Promise(resolve=>{if(!('indexedDB'in window))return resolve(null);try{let r=indexedDB.open('PropertyEmpireDynasty',1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('saves'))r.result.createObjectStore('saves');};r.onsuccess=()=>resolve(r.result);r.onerror=()=>resolve(null);r.onblocked=()=>resolve(null);}catch{resolve(null);}});}
 async function load(){db=await openDB();let saved=null;if(db)saved=await new Promise(resolve=>{try{let r=db.transaction('saves').objectStore('saves').get('main');r.onsuccess=()=>resolve(r.result);r.onerror=()=>resolve(null);}catch{resolve(null);}});if(!valid(saved))try{saved=JSON.parse(localStorage.getItem('property-empire-save')||'null');}catch{}return valid(saved)?saved:null;}
-function valid(s){return s&&s.version===1&&Array.isArray(s.cities)&&s.cities.length&&Array.isArray(s.cities[0].lots)&&Number.isFinite(s.cash)&&s.skills&&Array.isArray(s.missions);}
+function valid(s){return s&&(s.version===1||s.version===2)&&Array.isArray(s.cities)&&s.cities.length&&Array.isArray(s.cities[0].lots)&&Number.isFinite(s.cash)&&s.skills&&Array.isArray(s.missions);}
 function save(user=false){if(!state)return;let snapshot=JSON.parse(JSON.stringify(state));snapshot.speed=0;lastSave=Date.now();if(db){try{let t=db.transaction('saves','readwrite');t.objectStore('saves').put(snapshot,'main');t.oncomplete=()=>{if(user)toast('Game saved to this browser.');};t.onerror=()=>fallbackSave(snapshot,user);return;}catch{}}fallbackSave(snapshot,user);}
 function fallbackSave(snapshot,user){try{localStorage.setItem('property-empire-save',JSON.stringify(snapshot));if(user)toast('Game saved to this browser.');}catch{if(user)toast('Browser storage unavailable. Export a save in Settings.',true);}}
-function init(s){state=s;state.speed=0;selected=E.city(state).lots.find(p=>p.x===1&&p.z===1)?.id||E.city(state).lots[0].id;view='city';if(!world){try{world=new EmpireWorld($('world'),p=>select(p.id,false));}catch(err){console.error(err);toast('3D renderer unavailable. Use the interactive parcel map.',true);}}world?.set(state,E.city(state),selected,layer);closeModal();render(true);save();}
-function newModal(){let cards=E.backgrounds.map((b,i)=>'<button class="bgcard '+(background===i?'active':'')+'" data-act="background" data-v="'+i+'"><b>'+esc(b[0])+'</b><small>'+esc(b[2])+'</small></button>').join('');openModal('<h2>Build your dynasty.</h2><p>Arrive in Ashford with $5,000, a rented apartment and an ambition. Start with paid contracts, buy your first property, then transform the city into your empire.</p><div class="field"><label>Character name</label><input id="name" maxlength="32" value="'+esc($('name')?.value||'Alex')+'" placeholder="Your name"></div><div class="section-title"><h3>Choose a background</h3></div><div class="grid2">'+cards+'</div><div class="divider"></div>'+button('Start your empire','start','','primary full')+'<div class="onboarding-note">Freeform sandbox · No game over · Automatic browser saves</div>','onboarding',true,false);}
+function init(s){state=E.setupMetro(s);state.speed=0;layer='deals';propertyTab='overview';districtSelected='core';pageIndex=0;subpage={};selected=E.city(state).lots.find(p=>p.x===1&&p.z===1)?.id||E.city(state).lots[0].id;view='city';if(!world){try{world=new EmpireWorld($('world'),p=>select(p.id,false),d=>districtClick(d));}catch(err){console.error(err);toast('3D renderer unavailable. Use the interactive parcel map.',true);}}world?.set(state,E.city(state),selected,layer);closeModal();render(true);save();}
+function newModal(){let cards=E.backgrounds.map((b,i)=>'<button class="bgcard '+(background===i?'active':'')+'" data-act="background" data-v="'+i+'"><b>'+esc(b[0])+'</b><small>'+esc(b[2])+'</small></button>').join('');openModal('<h2>Build your dynasty.</h2><p>Arrive in Ashford with $5,000, a rented apartment and an ambition. Start with paid contracts, buy your first property, then unlock adjoining neighborhoods and transform one continuous city into your empire.</p><div class="field"><label>Character name</label><input id="name" maxlength="32" value="'+esc($('name')?.value||'Alex')+'" placeholder="Your name"></div><div class="section-title"><h3>Choose a background</h3></div><div class="grid2">'+cards+'</div><div class="divider"></div>'+button('Start your empire','start','','primary full')+'<div class="onboarding-note">Freeform sandbox · No game over · Automatic browser saves</div>','onboarding',true,false);}
 function renderTop(){let p=E.netWorth(state),cf=E.cashFlow(state);$('topstats').innerHTML=stat('Cash',fmt(state.cash),sgn(state.cash))+stat('Net worth',short(p))+stat('Monthly cash flow',fmt(cf),sgn(cf))+stat('Credit',state.credit);
  const yr=1+Math.floor((state.day-1)/360),mo=1+Math.floor(((state.day-1)%360)/30),day=1+(state.day-1)%30;$('date').textContent='YEAR '+yr+' · MONTH '+mo+' · DAY '+day;
  $('speeds').innerHTML=[['Ⅱ',0],['1×',1],['2×',2],['5×',5],['10×',10],['30×',30]].map(([lab,n])=>button(lab,'speed',n,'tiny '+(state.speed===n?'active':''))).join('');
@@ -324,47 +637,120 @@ function renderTop(){let p=E.netWorth(state),cf=E.cashFlow(state);$('topstats').
  let ready=state.missions.filter(m=>m.status==='ready').length;$('nav').innerHTML=nav.map(([k,ico,label])=>'<button class="navbutton '+(view===k?'active':'')+'" data-act="view" data-v="'+k+'"><span class="navicon">'+ico+'</span>'+label+(k==='contracts'&&ready?'<span class="dot">'+ready+'</span>':k==='skills'&&state.points?'<span class="dot">'+state.points+'</span>':'')+'</button>').join('');
 }
 function renderCampaign(){let goals=E.milestone(state),done=state.campaign,current=goals[Math.min(done,goals.length-1)],all=done>=goals.length;$('campaign').innerHTML='<div class="campaign-inner"><div class="campaign-main"><div class="campaign-title">The First Million · '+Math.min(done,goals.length)+' / '+goals.length+'</div><b>'+esc(all?'Campaign complete — your empire continues':current.label)+'</b><div class="campaign-steps">'+goals.map((g,i)=>'<span class="'+(i<done?'done':i===done?'current':'')+'"></span>').join('')+'</div></div>'+button(all?'Achievements':done<2?'Find work':done===2?'Find deals':done===3?'Renovate':done===4?'Lease units':'Portfolio','view',all?'company':done<2?'contracts':done===2?'deals':'portfolio','primary')+button('+1 day','advance','1')+button('Next event','skip')+'</div>';}
-function renderMap(){let c=E.city(state);$('regionLabel').textContent='REGION '+String(c.id+1).padStart(2,'0');$('cityName').textContent=c.name;$('cityInfo').textContent=c.size+'×'+c.size+' blocks · '+c.population.toLocaleString()+' residents · '+c.cycle;$('camera').innerHTML=[['orbit','City'],['street','Street'],['interior','Interior']].map(([k,v])=>button(v,'camera',k,(world?.mode||'orbit')===k?'active':'',k==='interior'&&(!selectedLot()?.units||!!selectedLot()?.project))).join('');$('maptoolbar').innerHTML=layerList.map(([k,v])=>button(v,'layer',k,layer===k?'active':'')).join('');
- $('mapHint').innerHTML=layer==='zoning'?'<div class="legend"><i style="background:#76ac81"></i>Residential</div><div class="legend"><i style="background:#719ab6"></i>Commercial</div><div class="legend"><i style="background:#c5a474"></i>Industrial</div>':layer==='value'||layer==='demand'?'<div class="legend"><i style="background:#477f8b"></i>Lower</div><div class="legend"><i style="background:#d3d647"></i>Higher</div>':'<div class="legend"><i style="background:#e6b665"></i>Listed property</div><div class="legend"><i style="background:#2bd8b3"></i>Your portfolio</div><div class="legend"><i style="background:#f7e1a3"></i>Selected parcel</div>';
- let cells=c.lots.map(p=>{let color=p.id===selected?'#fff0b9':p.owned?'#55d2aa':p.project?'#dfa34d':p.listed?'#b9a16c':E.types[p.type].color;return '<button title="'+esc(p.address+' · '+E.types[p.type].label)+'" aria-label="'+esc('Select '+p.address)+'" class="mini '+(p.id===selected?'sel':'')+'" data-act="select" data-v="'+esc(p.id)+'" style="grid-row:'+(p.z+1)+';grid-column:'+(p.x+1)+';background:'+color+'"></button>';}).join('');
- $('minimap').innerHTML='<div class="smallcaps" style="margin-bottom:5px">PARCEL MAP</div><div class="mini-grid" style="grid-template-columns:repeat('+c.size+',1fr);grid-template-rows:repeat('+c.size+',1fr)">'+cells+'</div>';
- $('sceneHint').textContent=world?.mode==='street'||world?.mode==='interior'?'WASD / arrows to move · Drag to look around · Select City to return':'Drag to orbit · Shift-drag to pan · Scroll to zoom · Click a building';
+function districtClick(d){if(!d)return;districtSelected=d.id;if(!d.unlocked){showView('regions');}else{view='city';world?.focusDistrict(d);render(true);}}
+function renderMap(){
+ const c=E.city(state),ds=E.districts(c),unlocked=ds.filter(d=>d.unlocked),p=selectedLot(),own=E.owned(state),b=E.bounds(c),w=b.maxX-b.minX+1,h=b.maxZ-b.minZ+1;
+ $('regionLabel').textContent='METROPOLITAN AREA';$('cityName').textContent=c.name;
+ $('cityInfo').innerHTML='<span>'+unlocked.length+' / '+ds.length+' districts</span><span class="middot">·</span><span>'+c.lots.length+' accessible parcels</span>';
+ $('camera').innerHTML=[['orbit','City'],['street','Street'],['interior','Interior']].map(([k,v])=>button(v,'camera',k,(world?.mode||'orbit')===k?'active':'',k==='interior'&&(!p?.units||!!p?.project))).join('');
+ $('maptoolbar').innerHTML=layerList.map(([k,v])=>button(v,'layer',k,layer===k?'active':'')).join('')+button('Metro view','metro','','ghost');
+ $('cityQuick').innerHTML='<div class="owned-counter"><span class="green-dot"></span><b>'+own.length+' owned</b></div>'+button('My properties','view','portfolio','tiny')+button('Unlock district','view','regions','tiny primary');
+ $('mapHint').innerHTML='<div class="legend"><i style="background:#31efb0"></i>Owned property</div><div class="legend"><i style="background:#ffe6a0"></i>Selected</div>'+(layer==='zoning'?'<div class="legend"><i style="background:#719ab6"></i>Commercial</div><div class="legend"><i style="background:#76ac81"></i>Residential</div>':layer==='value'||layer==='demand'?'<div class="legend"><i style="background:#477f8b"></i>Lower value</div><div class="legend"><i style="background:#d3d647"></i>Higher value</div>':'<div class="legend"><i style="background:#e6b665"></i>For sale</div><div class="legend"><i style="background:#455a57;border:1px solid #baa16b"></i>Locked district</div>');
+ let cells=ds.filter(d=>!d.unlocked).map(d=>'<button aria-label="'+esc('Unlock '+d.name)+'" title="'+esc(d.name+' — locked')+'" class="mini mini-district" data-act="district" data-v="'+esc(d.id)+'" style="grid-row:'+(d.z-b.minZ+1)+' / span '+d.h+';grid-column:'+(d.x-b.minX+1)+' / span '+d.w+'"></button>').join('');
+ cells+=c.lots.map(p=>{let owned=p.owned||p.mergedTo&&E.getLot(state,p.mergedTo)?.owned,color=p.id===selected?'#fff0b9':owned?'#28e6a4':p.project?'#dfa34d':p.listed?'#b9a16c':E.types[p.type].color;return '<button title="'+esc(p.address+' · '+(owned?'OWNED':E.types[p.type].label))+'" aria-label="'+esc('Select '+p.address)+'" class="mini '+(p.id===selected?'sel':'')+'" data-act="locate" data-v="'+esc(p.id)+'" style="grid-row:'+(p.z-b.minZ+1)+';grid-column:'+(p.x-b.minX+1)+';background:'+color+'"></button>';}).join('');
+ $('minimap').innerHTML='<div class="spread"><span class="smallcaps">CITY MAP</span>'+button('Expand','view','regions','tiny ghost')+'</div><div class="mini-grid" style="grid-template-columns:repeat('+w+',1fr);grid-template-rows:repeat('+h+',1fr)">'+cells+'</div>';
+ $('sceneHint').textContent=world?.mode==='street'||world?.mode==='interior'?'WASD / arrows to move · Drag to look · City to return':'Click a building or marker to select · Drag to orbit · Shift-drag to pan · Scroll to zoom';
 }
-function inspector(){let p=selectedLot(),c=E.city(state);if(!p){$('inspector').innerHTML='<div class="empty">Select a parcel on the city map.</div>';return;}
+function inspector(){
+ let p=selectedLot(),c=E.city(state),own=E.owned(state);if(!p){$('inspector').innerHTML='<div class="empty">Select a building on the map.</div>';return;}
  if(p.mergedTo){p=E.getLot(state,p.mergedTo);selected=p.id;}
- let value=E.value(state,p),q=E.quote(state,p,true),qc=E.quote(state,p,false),t=E.types[p.type],condition=p.condition;
- let html='<div class="spread"><span class="smallcaps">Parcel '+String(p.x+1).padStart(2,'0')+' / '+String(p.z+1).padStart(2,'0')+'</span>'+tag(p.owned?'Owned':p.type==='park'?'Public':p.listed?'For sale':'Off market',p.owned?'green':p.listed?'gold':'light')+'</div><div class="property-hero"><div class="property-picture">'+(icon[p.type]||'▥')+'</div><h2>'+esc(p.address)+'</h2><div class="muted">'+esc(t.label)+' · '+esc(c.name)+'</div><div class="smallcaps" style="margin-top:12px">'+(p.owned?'Market valuation':p.listed?'Asking price':'Market valuation')+'</div><div class="property-value">'+fmt(p.owned||!p.listed?value:qc.price)+'</div><div class="fine">'+esc(p.owner)+' · '+esc(p.zone)+'</div></div>';
- html+='<div class="detailgrid">'+detail('Condition',condition+'%',condition<60?'gold':'')+detail('Demand',p.desirability+'%')+detail('Units',p.units)+detail('Floors',p.floors)+detail('Monthly rent',fmt(p.rent))+detail('Occupancy',p.occupancy+'%')+'</div>';
- if(p.type==='park')html+='<div class="warning">This public park is not available for purchase.</div>';
- else if(!p.owned){html+='<div class="section-title"><h3>Acquisition</h3>'+tag(p.listed?'Listed':'Private owner',p.listed?'gold':'light')+'</div>'+labelrow('Estimated market value',fmt(value))+labelrow('Financed down payment',fmt(q.down))+labelrow('Interest', (q.rate*100).toFixed(1)+'%')+labelrow('Potential cash flow',fmt(E.flow(state,p)-Math.round(q.loan*(q.rate/12+.0025))),sgn(E.flow(state,p)-Math.round(q.loan*(q.rate/12+.0025))))+'<div class="actiongroup">'+button('Purchase with financing','buy','loan','primary full',!p.listed)+button('Purchase outright · '+fmt(qc.price),'buy','cash','full',!p.listed)+button('Negotiate with owner','negotiate','','full',p.negotiatedDay===state.day)+button('Locate in city','locate',p.id,'ghost full')+'</div>';
- }else{html+='<div class="section-title"><h3>Monthly operations</h3>'+tag(p.project?'Project active':'Operating','green')+'</div>'+labelrow('Collected rent',fmt(E.gross(p)))+labelrow('Operating costs','−'+fmt(E.expenses(state,p)))+labelrow('Debt service','−'+fmt(E.payment(p)))+labelrow('Cash flow',fmt(E.flow(state,p)),sgn(E.flow(state,p)))+labelrow('Mortgage balance',fmt(p.loan));
- if(p.project){let pr=p.project,percent=E.clamp(100*(state.day-pr.start)/(pr.end-pr.start),0,100);html+='<div class="divider"></div><h3>'+esc(pr.name)+'</h3><div class="spread fine" style="margin:6px 0"><span>'+Math.round(percent)+'% complete</span><span>'+Math.max(0,pr.end-state.day)+' days left</span></div>'+bar(percent,'gold')+(pr.kind==='build'?['Plans & permits','Site preparation','Foundation','Structural floors','Finishes & utilities','Inspection'].map((name,i)=>'<div class="progress-stage '+(percent>=(i+1)*100/6?'done':percent>=i*100/6?'current':'')+'"><span>'+(percent>=(i+1)*100/6?'✓':i+1)+'</span>'+name+'</div>').join(''):'')+button('Advance to completion','advance',Math.max(1,pr.end-state.day),'primary full')+'<div class="actiongroup">'+button('Inspect construction site','camera','street','full')+'</div>';}
- else{html+='<div class="actiongroup">'+(p.units?button('Manage tenants & rent','tenants','','primary full')+button('Renovate property','renovateModal','','full'):button('Design a building','buildModal','','primary full'))+button('Design / redevelop site','buildModal','','full')+button('Visit interior','camera','interior','full',!p.units)+button('Apply for zoning change','zoningModal','','full')+button('Combine adjacent parcels','mergeModal','','full')+button('Pay mortgage principal','payDebt','','full',!p.loan)+button('Sell property','sellModal','','danger full')+'</div>';}
+ let value=E.value(state,p),q=E.quote(state,p,true),qc=E.quote(state,p,false),t=E.types[p.type],d=E.districtOf(state,p),status=p.owned?'YOUR PROPERTY':p.type==='park'?'PUBLIC LAND':p.listed?'FOR SALE':'OFF MARKET';
+ const tabs=[['overview','Overview'],['operations',p.owned?'Manage':'Purchase'],['finance','Finance'],['history','History']];
+ const action=(lab,act,v='',cls='',disabled=false)=>button(lab,act,v,cls,disabled);
+ let html='<div class="inspector-top"><div class="spread"><span class="smallcaps">PROPERTY DETAILS</span>'+tag(status,p.owned?'green':p.listed?'gold':'light')+'</div><div class="property-heading"><div class="property-icon '+(p.owned?'owned-icon':'')+'">'+(icon[p.type]||'▥')+'</div><div><h2>'+esc(p.address)+'</h2><div class="fine">'+esc(t.label)+' · '+esc((d?.name||c.name).split(' · ')[0])+'</div></div></div><div class="valuation"><div><div class="smallcaps">'+(p.owned?'MARKET VALUE':p.listed?'ASKING PRICE':'MARKET VALUE')+'</div><div class="property-value">'+fmt(p.owned||!p.listed?value:qc.price)+'</div></div><div class="val-actions">'+action('⌖ Focus','locate',p.id,'tiny ghost')+'</div></div><div class="inspector-tabs">'+tabs.map(([k,l])=>action(l,'propertyTab',k,propertyTab===k?'active':'')).join('')+'</div></div>';
+ let body='';
+ if(propertyTab==='overview'){
+  body='<div class="property-facts">'+detail('Condition',p.condition+'%',p.condition<60?'gold':'')+detail('Demand',p.desirability+'%')+detail('Units',p.units)+detail('Floors',p.floors)+detail('Occupancy',p.occupancy+'%')+detail('Rent / unit',fmt(p.rent))+'</div><div class="property-meta">'+labelrow('Owner',p.owner)+labelrow('Zoning',p.zone)+'</div>';
+  if(p.type==='park')body+='<div class="warning">Public land cannot be purchased.</div>';
+  else if(p.owned){
+   if(p.project){let pr=p.project,percent=E.clamp(100*(state.day-pr.start)/(pr.end-pr.start),0,100);body+='<div class="project-summary"><div class="spread"><b>'+esc(pr.name)+'</b><span class="gold">'+Math.round(percent)+'%</span></div>'+bar(percent,'gold')+'<div class="fine">'+Math.max(0,pr.end-state.day)+' days remaining</div></div>'+action('Advance to completion','advance',Math.max(1,pr.end-state.day),'primary full');}
+   else body+='<div class="quick-actions">'+action(p.units?'Manage tenants':'Design building',p.units?'tenants':'buildModal','','primary')+action(p.units?'Renovate':'Manage site',p.units?'renovateModal':'propertyTab',p.units?'':'operations')+'</div>';
+  }else body+='<div class="property-meta">'+labelrow('Financed deposit',fmt(q.down))+'</div><div class="quick-actions">'+action('Buy with financing','buy','loan','primary',!p.listed)+action('Negotiate','negotiate','', '',p.negotiatedDay===state.day)+'</div>';
+ }else if(propertyTab==='operations'){
+  if(p.type==='park')body='<div class="empty">Public land cannot be managed.</div>';
+  else if(!p.owned)body='<div class="actiongroup">'+action('Finance purchase · '+fmt(q.down),'buy','loan','primary full',!p.listed)+action('Buy outright · '+fmt(qc.price),'buy','cash','full',!p.listed)+action('Negotiate price','negotiate','','full',p.negotiatedDay===state.day)+'</div><div class="fine" style="margin-top:12px">'+(p.listed?'Mortgage interest: '+(q.rate*100).toFixed(1)+'% per year.':'Negotiate with the owner to put this property on the market.')+'</div>';
+  else if(p.project){let pr=p.project,percent=E.clamp(100*(state.day-pr.start)/(pr.end-pr.start),0,100),stages=pr.kind==='build'?['Plans & permits','Site preparation','Foundation','Structural floors','Finishes & utilities','Inspection']:['Preparation','Renovation','Inspection'];body='<div class="project-summary"><div class="spread"><b>'+esc(pr.name)+'</b><b class="gold">'+Math.round(percent)+'%</b></div>'+bar(percent,'gold')+stages.map((name,i)=>'<div class="progress-stage '+(percent>=(i+1)*100/stages.length?'done':percent>=i*100/stages.length?'current':'')+'"><span>'+(percent>=(i+1)*100/stages.length?'✓':i+1)+'</span>'+name+'</div>').join('')+'</div><div class="actiongroup">'+action('Advance to completion','advance',Math.max(1,pr.end-state.day),'primary full')+action('Visit construction site','camera','street','full')+'</div>';}
+  else body='<div class="actiontiles">'+(p.units?action('Tenants & rent','tenants','','primary')+action('Renovate','renovateModal'):'')+action('Build / redevelop','buildModal','',p.units?'':'primary')+action('Rezone land','zoningModal')+action('Combine parcels','mergeModal')+action('Visit interior','camera','interior','',!p.units)+action('Street view','camera','street')+'</div>';
+ }else if(propertyTab==='finance'){
+  body='<div class="property-meta">'+labelrow('Estimated value',fmt(value))+labelrow('Collected rent',fmt(E.gross(p)))+labelrow('Operating costs','−'+fmt(E.expenses(state,p)))+labelrow(p.owned?'Debt payment':'Loan interest',p.owned?'−'+fmt(E.payment(p)):(q.rate*100).toFixed(1)+'%')+labelrow(p.owned?'Mortgage balance':'Financed deposit',fmt(p.owned?p.loan:q.down))+labelrow('Monthly cash flow',fmt(p.owned?E.flow(state,p):E.flow(state,p)-Math.round(q.loan*(q.rate/12+.0025))),sgn(p.owned?E.flow(state,p):E.flow(state,p)-Math.round(q.loan*(q.rate/12+.0025))))+'</div>';
+  if(p.owned)body+='<div class="actiongroup">'+action('Pay principal (up to $5,000)','payDebt','','full',!p.loan)+action('Sell property','sellModal','','danger full',!!p.project)+'</div>';
+ }else{
+  body='<div class="history-list">'+(p.history.length?p.history.slice(0,5).map(h=>'<div class="history-entry">'+esc(h)+'</div>').join(''):'<p class="fine">No recorded transactions yet.</p>')+'</div>';
  }
- html+='<div class="divider"></div><div class="section-title"><h3>Property history</h3></div>'+(p.history.length?p.history.slice(0,5).map(h=>'<p class="fine" style="margin:6px 0">'+esc(h)+'</p>').join(''):'<p class="fine">No recorded transactions in your campaign.</p>');
- $('inspector').innerHTML=html;}
-function listingCard(p){let q=E.quote(state,p,true);return '<article class="card property-card"><div class="spread">'+tag(E.types[p.type].label)+tag(p.listed?'Listed':'Off market',p.listed?'gold':'light')+'</div><div class="property-picture">'+icon[p.type]+'</div><h3>'+esc(p.address)+'</h3><div class="fine">'+esc(p.zone)+' · '+p.condition+'% condition</div><div class="spread" style="align-items:end;margin-top:10px"><div><div class="smallcaps">Asking</div><div class="price">'+short(q.price)+'</div></div><div style="text-align:right"><div class="smallcaps">Down payment</div><b>'+fmt(q.down)+'</b></div></div><div class="actions">'+button('Inspect','select',p.id,'primary')+button('Map','locate',p.id)+'</div></article>';}
-function renderDeals(){let c=E.city(state),lots=c.lots.filter(p=>!p.owned&&!p.mergedTo&&p.type!=='park'&&(filter==='off'? !p.listed:p.listed)&&(filter==='all'||filter==='off'||p.zone===filter||filter==='affordable'&&E.quote(state,p,true).down<=state.cash)).sort((a,b)=>E.quote(state,a,true).down-E.quote(state,b,true).down);return header('Property listings','Find investment opportunities and negotiate off-market acquisitions.',tag(lots.length+' results'))+'<div class="skill-tabs">'+[['all','All listings'],['affordable','Affordable now'],['Residential','Residential'],['Commercial','Commercial'],['Industrial','Industrial'],['Mixed-use','Mixed-use'],['off','Off market']].map(([k,v])=>button(v,'filter',k,filter===k?'active':'')).join('')+'</div><div class="cards">'+(lots.length?lots.map(listingCard).join(''):'<div class="empty">No matching properties in this region.</div>')+'</div>';}
-function renderPortfolio(){let lots=E.owned(state);return header('Your portfolio','All holdings across '+state.cities.length+' region'+(state.cities.length>1?'s':'')+'.',button('Browse listings','view','deals','primary'))+'<div class="grid3" style="margin-bottom:17px">'+card('Portfolio value','<div class="big-number">'+short(lots.reduce((n,p)=>n+E.value(state,p),0))+'</div>')+card('Monthly net income','<div class="big-number '+sgn(E.cashFlow(state))+'">'+fmt(E.cashFlow(state))+'</div>')+card('Properties & units','<div class="big-number">'+lots.length+' / '+lots.reduce((n,p)=>n+p.units,0)+'</div>')+'</div>'+(lots.length?'<div class="card tablewrap"><table><thead><tr><th>Property</th><th>Region</th><th>Value</th><th>Cash flow</th><th>Occupancy</th><th>Status</th><th></th></tr></thead><tbody>'+lots.map(p=>'<tr><td><b>'+esc(p.address)+'</b><div class="fine">'+esc(E.types[p.type].label)+'</div></td><td>'+esc(E.lotCity(state,p).name)+'</td><td>'+short(E.value(state,p))+'</td><td class="'+sgn(E.flow(state,p))+'">'+fmt(E.flow(state,p))+'</td><td>'+p.occupancy+'%</td><td>'+tag(p.project?'Construction':'Owned',p.project?'gold':'green')+'</td><td>'+button('Manage','select',p.id,'primary tiny')+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty"><h3>Your empire starts with one set of keys</h3><p>Complete contracts, save a down payment, then buy the discounted starter property.</p>'+button('Find starter property','locate',E.city(state).lots.find(p=>p.x===1&&p.z===1)?.id,'primary')+'</div>');}
+ html+='<div class="inspector-body">'+body+'</div><div class="inspector-bottom"><div class="spread"><span class="smallcaps">YOUR PORTFOLIO</span><span class="fine">'+own.length+' properties</span></div>';
+ if(own.length){html+='<div class="owned-picker">'+action('‹','ownedPrev','','tiny')+'<select id="ownedJump" aria-label="Choose your property"><option value="">Find owned property…</option>'+own.map(q=>'<option value="'+esc(q.id)+'" '+(q.id===p.id?'selected':'')+'>'+esc(q.address)+'</option>').join('')+'</select>'+action('›','ownedNext','','tiny')+'</div>';}else html+='<div class="fine">Purchased buildings will glow green on the map.</div>';
+ html+='</div>';$('inspector').innerHTML=html;
+}
+function pageCapacity(kind='cards'){
+ const w=window.innerWidth,h=window.innerHeight;
+ if(kind==='table')return h<760?4:h<880?5:8;
+ if(kind==='large')return w<750?2:w<1050?3:h<760?3:6;
+ return w<720?2:w<1000?4:h<735?3:6;
+}
+function paginate(items,size,renderItem){const count=Math.max(1,Math.ceil(items.length/size));pageIndex=E.clamp(pageIndex,0,count-1);let start=pageIndex*size;return {html:items.slice(start,start+size).map(renderItem).join(''),nav:'<div class="pager">'+button('‹ Previous','page',-1,'tiny',pageIndex===0)+'<span>'+ (items.length?(start+1)+'–'+Math.min(start+size,items.length)+' of '+items.length:'0 items')+' · Page '+(pageIndex+1)+' / '+count+'</span>'+button('Next ›','page',1,'tiny',pageIndex>=count-1)+'</div>'};}
+function tabs(options,active){return '<div class="page-tabs">'+options.map(([k,l])=>button(l,'subpage',k,active===k?'active':'')).join('')+'</div>';}
+function empty(message,cta=''){return '<div class="empty">'+esc(message)+(cta?'<div style="margin-top:12px">'+cta+'</div>':'')+'</div>';}
+function listingCard(p){let q=E.quote(state,p,true),d=E.districtOf(state,p);return '<article class="card listing-card"><div class="spread">'+tag(E.types[p.type].label)+tag(p.listed?'For sale':'Off market',p.listed?'gold':'light')+'</div><div class="listing-head"><div class="property-icon">'+icon[p.type]+'</div><div><h3>'+esc(p.address)+'</h3><div class="fine">'+esc(d?.name.split(' · ')[0]||'Ashford')+' · '+p.condition+'% condition</div></div></div><div class="spread"><div><div class="smallcaps">ASKING</div><div class="price">'+short(q.price)+'</div></div><div style="text-align:right"><div class="smallcaps">DEPOSIT</div><b>'+fmt(q.down)+'</b></div></div><div class="actions">'+button('Inspect on map','locate',p.id,'primary')+'</div></article>';}
+function renderDeals(){let c=E.city(state),lots=c.lots.filter(p=>!p.owned&&!p.mergedTo&&p.type!=='park'&&(filter==='off'?!p.listed:p.listed)&&(filter==='all'||filter==='off'||p.zone===filter||filter==='affordable'&&E.quote(state,p,true).down<=state.cash)&&(!searchTerm||(p.address+' '+E.districtOf(state,p)?.name+' '+E.types[p.type].label).toLowerCase().includes(searchTerm.toLowerCase()))).sort((a,b)=>E.quote(state,a,true).down-E.quote(state,b,true).down);
+ let pg=paginate(lots,pageCapacity('large'),listingCard);
+ return header('Property listings','Find buildings across unlocked neighborhoods.',tag(lots.length+' results'))+'<div class="listing-controls"><div class="skill-tabs">'+[['all','All'],['affordable','Affordable'],['Residential','Residential'],['Commercial','Commercial'],['Industrial','Industrial'],['Mixed-use','Mixed-use'],['off','Off market']].map(([k,v])=>button(v,'filter',k,filter===k?'active':'')).join('')+'</div><input id="listingSearch" value="'+esc(searchTerm)+'" placeholder="Search address or district" aria-label="Search listings"></div><div class="cards page-cards">'+(lots.length?pg.html:empty('No matching properties.'))+'</div>'+pg.nav;}
+function renderPortfolio(){let lots=E.owned(state),pg=paginate(lots,pageCapacity('table'),p=>'<tr><td><b>'+esc(p.address)+'</b><div class="fine">'+esc(E.types[p.type].label)+'</div></td><td>'+esc(E.districtOf(state,p)?.name.split(' · ')[0]||'Ashford')+'</td><td>'+short(E.value(state,p))+'</td><td class="'+sgn(E.flow(state,p))+'">'+fmt(E.flow(state,p))+'</td><td>'+p.occupancy+'%</td><td>'+tag(p.project?'Construction':'Owned',p.project?'gold':'green')+'</td><td>'+button('Locate & manage','locate',p.id,'primary tiny')+'</td></tr>');
+ return header('Your portfolio','Every property you own, on the same city map.',button('Show ownership map','ownership','','primary'))+'<div class="summary-grid">'+summary('Portfolio value',short(lots.reduce((n,p)=>n+E.value(state,p),0)))+summary('Monthly cash flow',fmt(E.cashFlow(state)),sgn(E.cashFlow(state)))+summary('Properties / units',lots.length+' / '+lots.reduce((n,p)=>n+p.units,0))+'</div>'+(lots.length?'<div class="card tablewrap"><table><thead><tr><th>Property</th><th>District</th><th>Value</th><th>Cash flow</th><th>Occupancy</th><th>Status</th><th></th></tr></thead><tbody>'+pg.html+'</tbody></table></div>'+pg.nav:empty('Your empire starts with one set of keys. Complete a contract and purchase the starter property.',button('Find starter property','locate',E.city(state).lots.find(p=>p.x===1&&p.z===1)?.id,'primary')));}
+function summary(label,value,cls=''){return '<div class="summary-item"><span>'+esc(label)+'</span><strong class="'+cls+'">'+esc(value)+'</strong></div>';}
 function missionCard(m){let p=E.getLot(state,m.lot),status=m.status==='ready'?'Ready to collect':m.status==='active'?'Active':'Available';return '<article class="card"><div class="spread">'+tag(status,m.status==='ready'?'green':m.status==='active'?'gold':'light')+'<small>DAY '+m.deadline+' DEADLINE</small></div><h3>'+esc(m.title)+'</h3><p>'+esc(m.description)+'</p><div class="fine">⌖ '+esc(p?.address||'City-wide')+' · '+esc(E.lotCity(state,p)?.name||E.city(state).name)+'</div><div class="spread" style="margin:10px 0"><div class="price positive">'+fmt(m.reward)+'</div><div style="text-align:right"><b>+'+m.xp+' XP</b><div class="fine">'+m.duration+' days</div></div></div>'+(m.status==='active'&&m.kind==='job'?bar((state.day-m.started)/(m.end-m.started)*100,'gold'):'')+'<div class="actions">'+(m.status==='ready'?button('Collect reward','claim',m.id,'primary'):m.status==='active'&&m.kind==='job'?button('Finish contract · '+Math.max(1,m.end-state.day)+'d','advance',Math.max(1,m.end-state.day),'primary'):m.status==='active'?button('Manage objective','select',m.lot,'primary'):button('Accept contract','accept',m.id,'primary'))+button('Locate','locate',m.lot)+'</div></article>';}
-function renderContracts(){let active=state.missions.filter(m=>['active','ready'].includes(m.status)),open=state.missions.filter(m=>m.status==='open'&&m.city===state.activeCity&&(m.kind!=='job'||state.day+m.duration<=m.deadline));return header('Mission board','Earn capital from paid work, property objectives and repeatable contracts.',button('Advance a day','advance','1'))+'<div class="section-title"><h3>Active contracts</h3>'+tag(active.length+' active','green')+'</div><div class="cards" style="margin-bottom:21px">'+(active.length?active.map(missionCard).join(''):'<div class="empty">Accept a contract below. Time advances only when you choose.</div>')+'</div><div class="section-title"><h3>Local opportunities</h3>'+tag(open.length+' available')+'</div><div class="cards">'+open.map(missionCard).join('')+'</div>';}
-function renderSkills(){let skill=E.skill(state,tree),t=E.trees[tree];return header('Character development',E.title(state.level)+' · Level '+state.level+' · '+state.background,tag(state.points+' skill points','gold'))+'<div class="card" style="margin-bottom:15px"><div class="spread"><b>Level '+state.level+'</b><span class="fine">'+state.xp+' / '+E.threshold(state.level)+' XP</span></div>'+bar(state.xp/E.threshold(state.level)*100)+'<p>Every level grants a skill point. Tier gates open at levels 6, 11 and 16.</p></div><div class="skill-tabs">'+Object.entries(E.trees).map(([k,v])=>button(v[0]+' '+E.skill(state,k)+'/20','tree',k,k===tree?'active':'')).join('')+'</div><div class="section-title"><h3>'+esc(t[0])+' skill tree</h3><span class="fine">'+skill+' / 20 unlocked</span></div><div class="skill-grid">'+t[1].map((node,i)=>{let unlocked=i<skill,available=i===skill&&state.level>=1+Math.floor(i/5)*5;return '<button class="skill-node '+(unlocked?'unlocked':available?'available':'locked')+'" data-act="skill" data-v="'+esc(tree)+'" '+(!available||!state.points?'disabled':'')+'><small>TIER '+(Math.floor(i/5)+1)+'</small><b>'+esc(node)+'</b><small>'+(unlocked?'✓ Unlocked':available?'1 skill point':'Locked · previous node')+'</small></button>';}).join('')+'</div><div class="divider"></div><div class="fine">'+({realEstate:'Improves purchase discounts and negotiation success.',construction:'Reduces renovation and development costs, and construction duration.',finance:'Improves lending terms and operating expenses.',management:'Unlocks more concurrent contracts and staff roles.',influence:'Improves zoning approval and reduces application fees.',underground:'Develops the fictional underground career path and relationship access.',marketing:'Improves contract rewards and leasing effectiveness.',architecture:'Raises floor limits and reduces construction cost.'})[tree]+'</div>';}
-function renderCompany(){let staff=state.employees,ach=state.achievements;return header('Company headquarters','Build an organization that operates beyond your own workload.',tag(staff.length+' employees','green'))+'<div class="grid2" style="margin-bottom:16px">'+card('Monthly payroll','<div class="big-number">'+fmt(E.payroll(state))+'</div><p>Payroll is deducted each in-game month. Managers and maintenance staff help rental operations.</p>')+card('Company assets','<div class="big-number">'+short(E.netWorth(state))+'</div><p>'+E.owned(state).length+' properties · '+state.cities.length+' regions</p>')+'</div><div class="section-title"><h3>Your team</h3></div>'+(staff.length?'<div class="card">'+staff.map(e=>'<div class="list-row"><div class="grow"><b>'+esc(e.name)+'</b><div class="fine">'+esc(e.role)+' · Lvl '+e.level+' · capacity '+e.capacity+' · loyalty '+e.loyalty+'%</div><div class="fine">'+fmt(e.salary)+'/month</div></div>'+button('Train','train',e.id,'tiny')+button('Release','fire',e.id,'tiny danger')+'</div>').join('')+'</div>':'<div class="empty">No employees yet. Recruit when the portfolio can support monthly payroll.</div>')+'<div class="section-title" style="margin-top:20px"><h3>Recruitment</h3></div><div class="cards">'+E.roles.map((r,i)=>card(r[0],'<p>Level '+r[2]+' · workload capacity '+r[3]+'</p><b>'+fmt(r[1])+' / month</b><div class="actions">'+button('Recruit','hire',i,'primary',state.level<r[2]&&E.skill(state,'management')<Math.floor(r[2]/2))+'</div>')).join('')+'</div><div class="section-title" style="margin-top:20px"><h3>Personal life & dynasty</h3></div><div class="cards">'+card(state.personal.home,'<p>Own a personal residence to reduce living expenses.</p>'+button('Buy $25,000 residence','lifestyle','home','full',state.personal.home!=='Rented apartment'))+card('Executive office','<p>Unlock an extra management skill and your company office.</p>'+button('Buy $50,000 office','lifestyle','office','full',state.personal.office))+card('Family succession','<p>Establish an heir at level 30 with a $1M net worth.</p>'+button(state.personal.heir?'Succession established':'Establish succession','lifestyle','heir','full',!!state.personal.heir))+'</div><div class="section-title" style="margin-top:20px"><h3>Achievements</h3></div><div class="pillrow">'+(ach.length?ach.map(a=>tag('◆ '+a,'gold')).join(''):'<span class="fine">Complete your first mission to unlock achievements.</span>')+'</div>';}
+function renderContracts(){
+ const active=state.missions.filter(m=>['active','ready'].includes(m.status)),open=state.missions.filter(m=>m.status==='open'&&(m.kind!=='job'||state.day+m.duration<=m.deadline)),section=subpage.contracts||(active.length?'active':'available'),list=section==='active'?active:open,pg=paginate(list,pageCapacity('large'),missionCard);
+ return header('Mission board','Earn capital and progress your career.',button('Advance a day','advance','1'))+tabs([['available','Available ('+open.length+')'],['active','My contracts ('+active.length+')']],section)+'<div class="cards page-cards">'+(list.length?pg.html:empty('No active contracts. Select Available to find work.'))+'</div>'+pg.nav;
+}
+function renderSkills(){
+ let rank=E.skill(state,tree),t=E.trees[tree];return header('Character development',E.title(state.level)+' · Level '+state.level+' · '+state.background,tag(state.points+' skill points','gold'))+'<div class="summary-grid"><div class="summary-item"><span>Level '+state.level+'</span><strong>'+state.xp+' / '+E.threshold(state.level)+' XP</strong>'+bar(state.xp/E.threshold(state.level)*100)+'</div>'+summary('Selected discipline',t[0])+summary('Unlocked skills',rank+' / 20')+'</div><div class="skill-tabs">'+Object.entries(E.trees).map(([k,v])=>button(v[0]+' '+E.skill(state,k)+'/20','tree',k,k===tree?'active':'')).join('')+'</div><div class="page-tabs">'+[0,1,2,3].map(i=>button('Tier '+(i+1),'skillTier',i,i===skillTier?'active':'')).join('')+'</div><div class="skill-grid">'+t[1].slice(skillTier*5,skillTier*5+5).map((node,j)=>{let i=skillTier*5+j,done=i<rank,available=i===rank&&state.level>=1+Math.floor(i/5)*5;return '<button class="skill-node '+(done?'unlocked':available?'available':'locked')+'" data-act="skill" data-v="'+esc(tree)+'" '+(!available||!state.points?'disabled':'')+'><small>RANK '+(i+1)+'</small><b>'+esc(node)+'</b><small>'+(done?'✓ Unlocked':available?'1 skill point':'Locked · previous rank')+'</small></button>';}).join('')+'</div><div class="fine" style="margin-top:12px">'+({realEstate:'Improves purchase discounts and negotiation success.',construction:'Reduces renovation and development costs and construction duration.',finance:'Improves lending terms and operating expenses.',management:'Unlocks concurrent contracts and staff roles.',influence:'Improves zoning approval and application fees.',underground:'Improves risk management in controversial opportunities.',marketing:'Improves rewards and lease marketing.',architecture:'Raises floor limits and reduces construction costs.'})[tree]+'</div>';
+}
+function renderCompany(){
+ let staff=state.employees,ach=state.achievements,section=subpage.company||'team',html='',pg;
+ if(section==='team'){pg=paginate(staff,pageCapacity('table'),e=>'<div class="list-row"><div class="grow"><b>'+esc(e.name)+'</b><div class="fine">'+esc(e.role)+' · Lvl '+e.level+' · capacity '+e.capacity+' · '+fmt(e.salary)+'/mo</div></div>'+button('Train','train',e.id,'tiny')+button('Release','fire',e.id,'tiny danger')+'</div>');html=staff.length?'<div class="card compact-list">'+pg.html+'</div>'+pg.nav:empty('No staff yet. Recruit a team as rental income grows.',button('Recruit staff','subpage','recruit','primary'));}
+ if(section==='recruit'){pg=paginate(E.roles.map((r,i)=>({r,i})),pageCapacity(),({r,i})=>card(r[0],'<p>Level '+r[2]+' · Capacity '+r[3]+'</p><b>'+fmt(r[1])+' / month</b><div class="actions">'+button('Recruit','hire',i,'primary',state.level<r[2]&&E.skill(state,'management')<Math.floor(r[2]/2))+'</div>'));html='<div class="cards page-cards">'+pg.html+'</div>'+pg.nav;}
+ if(section==='personal')html='<div class="cards page-cards">'+card(state.personal.home,'<p>Own a personal residence and reduce living expenses.</p>'+button('Buy $25,000 residence','lifestyle','home','full',state.personal.home!=='Rented apartment'))+card('Executive office','<p>Unlock one extra management rank.</p>'+button('Buy $50,000 office','lifestyle','office','full',state.personal.office))+card('Family succession','<p>Requires level 30 and $1M net worth.</p>'+button(state.personal.heir?'Succession established':'Establish succession','lifestyle','heir','full',!!state.personal.heir))+'</div>';
+ if(section==='achievements'){pg=paginate(ach,pageCapacity(),a=>card('◆ '+a,'<span class="positive">Unlocked</span>'));html=ach.length?'<div class="cards page-cards">'+pg.html+'</div>'+pg.nav:empty('Complete your first mission to unlock achievements.');}
+ return header('Company headquarters','Build an organization that operates beyond your own workload.',tag(staff.length+' staff','green'))+'<div class="summary-grid">'+summary('Monthly payroll',fmt(E.payroll(state)))+summary('Company assets',short(E.netWorth(state)))+summary('Properties',E.owned(state).length)+'</div>'+tabs([['team','Team'],['recruit','Recruitment'],['personal','Lifestyle'],['achievements','Achievements']],section)+html;
+}
 function chart(vals){let mx=Math.max(1,...vals.map(Math.abs));return '<div class="chart">'+vals.map((v,i)=>'<i title="'+esc('Period '+(i+1)+': '+v.toLocaleString())+'" style="height:'+E.clamp(Math.abs(v)/mx*100,3,100)+'%"></i>').join('')+'</div>';}
-function renderFinance(){let debt=E.owned(state).reduce((n,p)=>n+p.loan,0);return header('Financial overview','Review income, liabilities, asset appreciation and cash activity.',button('Export save','export'))+'<div class="grid3" style="margin-bottom:14px">'+card('Available cash','<div class="big-number '+sgn(state.cash)+'">'+fmt(state.cash)+'</div>')+card('Total debt','<div class="big-number">'+fmt(debt)+'</div>')+card('Credit score','<div class="big-number">'+state.credit+'</div>'+bar((state.credit-300)/550*100))+'</div><div class="card" style="margin-bottom:14px"><div class="spread"><h3>Net worth history</h3><b>'+short(E.netWorth(state))+'</b></div>'+chart([...state.history,E.netWorth(state)])+'<div class="fine">Each bar represents a month-end value, plus the current portfolio value.</div></div><div class="section-title"><h3>Cash ledger</h3>'+button('Recovery financing','rescue','','tiny',state.cash>1000)+'</div><div class="card tablewrap"><table><thead><tr><th>Day</th><th>Transaction</th><th>Amount</th></tr></thead><tbody>'+state.ledger.slice(0,50).map(l=>'<tr><td>'+l.day+'</td><td>'+esc(l.label)+'</td><td class="'+sgn(l.amount)+'">'+(l.amount>0?'+':'')+fmt(l.amount)+'</td></tr>').join('')+'</tbody></table>'+(state.ledger.length?'':'<p class="fine">No transactions yet. Complete a paid contract to begin a financial history.</p>')+'</div>';}
-function renderRegions(){let c=E.city(state);return header('Regional operations','Annex the starter city or open a new procedurally generated market.',tag(state.cities.length+' regions','green'))+'<div class="cards">'+state.cities.map(c=>card(c.name,'<div class="spread">'+tag(c.kind)+tag(c.id===state.activeCity?'Current region':'Available',c.id===state.activeCity?'green':'light')+'</div><p>'+c.size+'×'+c.size+' blocks · '+c.population.toLocaleString()+' residents · '+c.cycle+'</p>'+chart(c.trend)+'<p>'+c.lots.filter(p=>p.owned).length+' owned parcels · '+c.lots.filter(p=>p.listed).length+' listings</p><div class="actions">'+button('Visit city','region',c.id,'primary')+'</div>')).join('')+'</div><div class="section-title" style="margin-top:20px"><h3>Expansion projects</h3></div><div class="grid2">'+card('Annex surrounding land','<p>Add two rows and two columns of undeveloped land to '+esc(c.name)+'. Existing properties remain unchanged.</p><div class="price">'+fmt(10000+c.size*2000)+'</div>'+button('Annex land','expand','edge','primary full',c.size>=24))+card('Discover a new city','<p>Establish a regional office and explore a newly generated 100-block marketplace. Requires level 8.</p><div class="price">'+fmt(45000+state.cities.length*15000)+'</div>'+button('Plan expansion','regionModal','','primary full'))+'</div>';}
-function renderRelations(){return header('Influence & reputation','Different factions reward different business decisions. Risk can lead to investigations.',tag('Exposure '+state.risk+'% ',state.risk>30?'red':'light'))+'<div class="cards">'+Object.entries(state.rep).map(([k,v])=>card(k,'<div class="spread"><b>'+v+' / 100</b><small>'+ (v>=75?'Trusted':v>=45?'Neutral':'Low trust')+'</small></div>'+bar(v))).join('')+'</div><div class="section-title" style="margin-top:20px"><h3>Relationship opportunities</h3></div><div class="cards">'+[['community','Community forum','Invest $1,800 in public meetings and tenant relations.'],['council','Council consultation','Spend $900 to establish stronger planning connections.'],['press','Public relations initiative','Spend $1,200 on transparent media and community communications.'],['green','Green initiative','Invest $2,500 in environmental improvements.'],['partner','Private partnership','A fictional high-risk investment opportunity. Short-term gains may trigger investigation.']].map(([k,t,desc])=>card(t,'<p>'+esc(desc)+'</p>'+button(k==='partner'?'Review offer':'Invest','faction',k,k==='partner'?'danger full':'primary full'))).join('')+'</div>';}
-function renderNews(){let c=E.city(state);return header('Market intelligence','Follow simulated market trends, project milestones, competitors and public response.')+'<div class="grid2" style="margin-bottom:18px">'+card(c.name+' market index',chart(c.trend)+'<div class="fine">100 = baseline market value</div>'+Object.entries(c.market).map(([k,v])=>labelrow(k,Math.round(v*100)+'%',v>=1?'positive':'negative')).join(''))+card('Competitor watch',c.rivals.map(r=>'<div class="list-row"><div class="grow"><b>'+esc(r.name)+'</b><div class="fine">'+r.count+' assets · '+short(r.cash)+' reserve</div></div></div>').join(''))+'</div><div class="stack">'+state.news.map(n=>card(n.headline,'<div class="spread"><span class="smallcaps">'+esc(n.publisher)+'</span><small>DAY '+n.day+'</small></div><p>'+esc(n.body)+'</p>')).join('')+'</div>';}
-function render(redraw=false){if(!state)return;renderCampaign();renderTop();renderMap();inspector();$('cityView').classList.toggle('hidden',view!=='city');$('page').classList.toggle('hidden',view==='city');if(view!=='city')$('page').innerHTML=({deals:renderDeals,portfolio:renderPortfolio,contracts:renderContracts,skills:renderSkills,company:renderCompany,finance:renderFinance,regions:renderRegions,relations:renderRelations,news:renderNews}[view]||renderDeals)();if(redraw)world?.set(state,E.city(state),selected,layer);
+function renderFinance(){
+ let debt=E.owned(state).reduce((n,p)=>n+p.loan,0),section=subpage.finance||'overview',html='';
+ if(section==='overview')html='<div class="card"><div class="spread"><h3>Net worth history</h3><b>'+short(E.netWorth(state))+'</b></div>'+chart([...state.history,E.netWorth(state)])+'<div class="fine">Month-end value, plus current portfolio.</div></div><div style="margin-top:10px">'+button('Recovery financing','rescue','','tiny',state.cash>1000)+'</div>';
+ else{let pg=paginate(state.ledger,pageCapacity('table'),l=>'<tr><td>'+l.day+'</td><td>'+esc(l.label)+'</td><td class="'+sgn(l.amount)+'">'+(l.amount>0?'+':'')+fmt(l.amount)+'</td></tr>');html='<div class="card tablewrap"><table><thead><tr><th>Day</th><th>Transaction</th><th>Amount</th></tr></thead><tbody>'+pg.html+'</tbody></table>'+(state.ledger.length?'':'<p class="fine">No transactions yet.</p>')+'</div>'+pg.nav;}
+ return header('Financial overview','Track cash, liabilities and growth.',button('Export save','export'))+'<div class="summary-grid">'+summary('Cash',fmt(state.cash),sgn(state.cash))+summary('Total debt',fmt(debt))+summary('Credit score',state.credit)+'</div>'+tabs([['overview','Overview'],['ledger','Transaction ledger']],section)+html;
+}
+function renderRegions(){
+ const c=E.city(state),ds=E.districts(c),b=E.bounds(c),sel=ds.find(d=>d.id===districtSelected)||ds[0],st=E.unlockStatus(state,sel),adj=d=>ds.some(a=>a.unlocked&&E.districtAdjacent(a,d)),unlocked=ds.filter(d=>d.unlocked),cols=Math.ceil((b.maxX-b.minX+1)/5),rows=Math.ceil((b.maxZ-b.minZ+1)/5);
+ let grid=ds.map(d=>'<button class="district-tile '+(d.unlocked?'open':adj(d)?'reachable':'locked')+' '+(d.id===sel.id?'chosen':'')+'" data-act="districtSelect" data-v="'+esc(d.id)+'" style="grid-column:'+((d.x-b.minX)/5+1)+' / span '+(d.w/5)+';grid-row:'+((d.z-b.minZ)/5+1)+' / span '+(d.h/5)+'"><span class="district-symbol">'+(d.unlocked?'✓':adj(d)?'◇':'🔒')+'</span><b>'+esc(d.name.split(' · ')[0])+'</b><small>'+(d.unlocked?'Open':adj(d)?short(d.cost):'Locked')+'</small></button>').join('');
+ let properties=c.lots.filter(p=>p.district===sel.id),mine=properties.filter(p=>p.owned).length;
+ return header('City districts','Unlock neighboring parts of Ashford. Everything stays on the same map.',button('View entire city','metro','','primary'))+'<div class="district-workspace"><div class="district-atlas"><div class="district-grid" style="grid-template-columns:repeat('+cols+',1fr);grid-template-rows:repeat('+rows+',1fr)">'+grid+'</div><div class="district-legend"><span><i class="open-swatch"></i> Unlocked</span><span><i class="reach-swatch"></i> Adjacent</span><span><i class="locked-swatch"></i> Locked</span></div></div><section class="district-panel card"><span class="smallcaps">'+(sel.unlocked?'ACCESSIBLE DISTRICT':'EXPANSION OPPORTUNITY')+'</span><h2>'+esc(sel.name.split(' · ')[0])+'</h2><div class="pillrow">'+tag(sel.theme)+tag(sel.unlocked?'Unlocked':'Locked',sel.unlocked?'green':'gold')+'</div>'+(sel.unlocked?'<div class="property-facts">'+detail('Parcels',properties.length)+detail('Owned',mine)+detail('For sale',properties.filter(p=>p.listed).length)+detail('Development sites',properties.filter(p=>p.type==='land').length)+'</div><p>Buildings remain part of the same continuous city and can be inspected directly.</p>'+button('Focus district on map','focusDistrict',sel.id,'primary full'):'<div class="property-facts">'+detail('Additional parcels',sel.w*sel.h)+detail('Level needed',sel.level)+detail('Access fee',fmt(sel.cost))+detail('Available cash',fmt(state.cash))+'</div><p>Unlock access to existing homes, businesses and development land in this neighborhood. The fee opens the market; properties are purchased separately.</p><div class="'+(st.ok?'positive':'warning')+'" style="margin:8px 0">'+esc(st.reason)+'</div>'+button('Unlock neighborhood','unlockDistrict',sel.id,'primary full',!st.ok))+'<div class="district-progress"><div class="spread"><b>City access</b><small>'+unlocked.length+' / '+ds.length+' districts</small></div>'+bar(unlocked.length/ds.length*100)+'</div></section></div>';
+}
+function renderRelations(){
+ let section=subpage.relations||'factions',items=section==='factions'?Object.entries(state.rep):[['community','Community forum','Invest $1,800 in public meetings and tenant relations.'],['council','Council consultation','Spend $900 to establish stronger planning connections.'],['press','Public relations initiative','Spend $1,200 on transparent media and community communications.'],['green','Green initiative','Invest $2,500 in environmental improvements.'],['partner','Private partnership','Fictional high-risk investment with potential investigation.']];
+ const pg=paginate(items,pageCapacity(),section==='factions'?([k,v])=>card(k,'<div class="spread"><b>'+v+' / 100</b><small>'+(v>=75?'Trusted':v>=45?'Neutral':'Low trust')+'</small></div>'+bar(v)):([k,t,d])=>card(t,'<p>'+esc(d)+'</p>'+button(k==='partner'?'Review offer':'Invest','faction',k,k==='partner'?'danger full':'primary full')));
+ return header('Influence & reputation','Separate relationships and public exposure.',tag('Exposure '+state.risk+'%',state.risk>30?'red':'light'))+tabs([['factions','Relationships'],['opportunities','Opportunities']],section)+'<div class="cards page-cards">'+pg.html+'</div>'+pg.nav;
+}
+function renderNews(){
+ let c=E.city(state),section=subpage.news||'market',html;
+ if(section==='market')html='<div class="grid2">'+card(c.name+' market index',chart(c.trend)+Object.entries(c.market).map(([k,v])=>labelrow(k,Math.round(v*100)+'%',v>=1?'positive':'negative')).join(''))+card('Competitor watch',c.rivals.slice(0,4).map(r=>'<div class="list-row"><div class="grow"><b>'+esc(r.name)+'</b><div class="fine">'+r.count+' assets · '+short(r.cash)+' reserve</div></div></div>').join(''))+'</div>';
+ else{let pg=paginate(state.news,pageCapacity(),n=>card(n.headline,'<div class="spread"><span class="smallcaps">'+esc(n.publisher)+'</span><small>DAY '+n.day+'</small></div><p>'+esc(n.body)+'</p>'));html='<div class="cards page-cards">'+pg.html+'</div>'+pg.nav;}
+ return header('Market intelligence','Simulated market conditions, news and rivals.')+tabs([['market','Market'],['articles','News feed']],section)+html;
+}
+function render(redraw=false){
+ if(!state)return;renderCampaign();renderTop();
+ const cityMode=view==='city';document.querySelector('.workspace').classList.toggle('wide-page',!cityMode);$('cityView').classList.toggle('hidden',!cityMode);$('page').classList.toggle('hidden',cityMode);$('inspector').classList.toggle('hidden',!cityMode);
+ if(cityMode){renderMap();inspector();if(redraw)world?.set(state,E.city(state),selected,layer);}
+ else{$('page').innerHTML=({deals:renderDeals,portfolio:renderPortfolio,contracts:renderContracts,skills:renderSkills,company:renderCompany,finance:renderFinance,regions:renderRegions,relations:renderRelations,news:renderNews}[view]||renderDeals)();}
  if(state.event&&modalType!=='event'){state.speed=0;renderTop();eventModal();}
 }
-function select(id,focus=false){let p=E.getLot(state,id);if(!p)return;let c=E.lotCity(state,p);if(c.id!==state.activeCity){state.activeCity=c.id;E.refreshMissions(state);}if(world?.mode==='interior'&&selected!==id)world.modeTo('orbit');selected=p.mergedTo||id;if(focus){view='city';world?.set(state,c,selected,layer);world?.focus(p);}render(true);}
-function showView(v){view=v;render(v==='city');$('page').scrollTop=0;}
+function select(id,focus=false){let p=E.getLot(state,id);if(!p)return;let wasCity=view==='city';if(world?.mode==='interior'&&selected!==id)world.modeTo('orbit');if(selected!==(p.mergedTo||id))propertyTab='overview';selected=p.mergedTo||id;view='city';if(focus||!wasCity){if(world&&world.mode!=='orbit')world.modeTo('orbit');world?.set(state,E.city(state),selected,layer);world?.focus(p);}render(true);}
+function showView(v){if(view!==v){pageIndex=0;searchTerm='';if(v==='regions'&&districtSelected==='core'){const all=E.districts(E.city(state));districtSelected=(all.find(d=>E.unlockStatus(state,d).ok)||all.find(d=>!d.unlocked&&all.some(a=>a.unlocked&&E.districtAdjacent(a,d)))||all[0])?.id;}}view=v;render(v==='city');$('page').scrollTop=0;}
 function eventModal(){let ev=state.event;if(!ev)return;openModal('<span class="tag gold">Decision required</span><h2>'+esc(ev.title)+'</h2><p>'+esc(ev.body)+'</p><div class="stack">'+ev.options.map((o,i)=>button(o.label,'event',o.outcome,i===0?'primary full':'full')).join('')+'</div>','event',false,false);}
 function projectModal(){let p=selectedLot();if(!p?.owned)return toast('Purchase the property before starting construction.',true);let options=Object.keys(E.types).filter(k=>!['land','park'].includes(k));draft={type:options.find(k=>E.types[k].zone===p.zone)||'mixed',floors:1,quality:'Standard',style:'Contemporary',method:'Modular'};openModal('<h2>Design a development</h2><p>'+esc(p.address)+' · '+esc(p.zone)+' zoning · '+(p.area||1)+' connected parcel(s)</p><div class="grid2"><div class="field"><label>Building type</label><select id="buildType">'+options.map(k=>'<option value="'+k+'" '+(draft.type===k?'selected':'')+'>'+esc(E.types[k].label)+'</option>').join('')+'</select></div><div class="field"><label>Architecture method</label><select id="buildMethod"><option>Blueprint</option><option selected>Modular</option><option>Procedural</option></select></div><div class="field"><label>Floors</label><input type="number" min="1" max="60" id="buildFloors" value="1"></div><div class="field"><label>Facade material</label><select id="buildStyle"><option>Contemporary</option><option>Brick</option><option>Modern glass</option><option>Stone</option></select></div><div class="field"><label>Interior quality</label><select id="buildQuality"><option>Economy</option><option selected>Standard</option><option>Luxury</option></select></div></div><div id="buildQuote" class="card"></div><div class="divider"></div><div class="stack">'+button('Commission construction','build','','primary full')+'<div class="fine">Replaces the existing structure. Income stops until construction is complete and new leases are signed.</div></div>','build');updateBuild();}
 function updateBuild(){if(!$('buildType'))return;let p=selectedLot(),type=$('buildType').value,floors=Number($('buildFloors').value),quality=$('buildQuality').value,style=$('buildStyle').value,method=$('buildMethod').value;draft={type,floors,quality,style,method};let q=E.buildQuote(state,p,type,Math.max(1,floors||1),quality,method),err=E.canBuild(state,p,type,floors),max=E.maxFloors(state,p,type);$('buildFloors').max=Math.max(1,max);$('buildQuote').innerHTML='<div class="spread"><h3>Development estimate</h3>'+tag(max+' floor limit')+'</div><div class="detailgrid">'+detail('Construction cost',fmt(q.cost))+detail('Completion',q.days+' days')+detail('Rental units',q.units)+detail('Rent / unit',fmt(q.rent))+'</div>'+(err?'<div class="warning">'+esc(err)+'</div>':state.cash<q.cost?'<div class="warning">Insufficient capital. Need '+fmt(q.cost-state.cash)+' more.</div>':'<div class="fine">Design meets zoning and architecture requirements.</div>');}
 function tenantsModal(){let p=selectedLot();openModal('<h2>Tenant operations</h2><p>'+esc(p.address)+' · '+p.units+' units · '+p.occupancy+'% occupancy</p><div class="grid2">'+detail('Satisfaction',p.satisfaction+'%')+detail('Monthly cash flow',fmt(E.flow(state,p)),sgn(E.flow(state,p)))+'</div><div class="field"><label>Monthly rent per unit</label><input id="rentInput" type="number" min="100" max="100000" value="'+p.rent+'"></div><div class="actions stack">'+button('Update lease pricing','rent','','primary full')+button('Market available units','lease','','full',p.occupancy>=99)+'</div><div class="divider"></div><p>Higher rent may reduce occupancy and satisfaction. Repairs and marketing improve tenant retention.</p>','tenants');}
-function renovateModal(){let p=selectedLot();openModal('<h2>Renovate '+esc(p.address)+'</h2><p>Improve condition, satisfaction and market value. Each project takes time; higher quality improvements are more valuable in high-demand areas.</p><div class="stack">'+E.improvements.map(([k,n,c,cond,rent,days])=>'<div class="card"><div class="spread"><b>'+esc(n)+'</b><b>'+fmt(E.renovationCost(state,p,k))+'</b></div><p>+'+cond+' condition · up to +'+rent+'% rent · '+days+' days</p>'+button(p.upgrades.includes(k)?'Completed':'Start project','renovate',k,'primary full',p.upgrades.includes(k)||!!p.project)+'</div>').join('')+'</div>','renovate');}
+function renovateModal(){let p=selectedLot();openModal('<h2>Renovate '+esc(p.address)+'</h2><p>Improve condition, satisfaction and market value. Each project takes time; higher quality improvements are more valuable in high-demand areas.</p><div class="grid2">'+E.improvements.map(([k,n,c,cond,rent,days])=>'<div class="card"><div class="spread"><b>'+esc(n)+'</b><b>'+fmt(E.renovationCost(state,p,k))+'</b></div><p>+'+cond+' condition · up to +'+rent+'% rent · '+days+' days</p>'+button(p.upgrades.includes(k)?'Completed':'Start project','renovate',k,'primary full',p.upgrades.includes(k)||!!p.project)+'</div>').join('')+'</div>','renovate',true);}
 function mergeModal(){let p=selectedLot(),c=E.lotCity(state,p),cells=[p,...c.lots.filter(q=>q.mergedTo===p.id)],near=c.lots.filter(q=>q.owned&&!q.mergedTo&&q.id!==p.id&&cells.some(a=>Math.abs(a.x-q.x)+Math.abs(a.z-q.z)===1));openModal('<h2>Land assembly</h2><p>Combine connected owned parcels with matching zoning. The neighboring property must not have a mortgage or active project.</p>'+(near.length?near.map(q=>'<div class="list-row"><div class="grow"><b>'+esc(q.address)+'</b><div class="fine">'+esc(q.zone)+' · '+fmt(q.loan)+' loan</div></div>'+button('Combine','merge',q.id,'primary',q.loan>0||q.zone!==p.zone)+'</div>').join(''):'<div class="empty">Acquire an adjacent parcel first.</div>'),'merge');}
 function settingsModal(){openModal('<h2>Settings & save data</h2><p>Your campaign saves automatically in IndexedDB, with local storage as a fallback. Export a JSON backup to keep it outside this browser.</p><div class="grid2">'+button('Save now','save','','primary')+button('Export backup','export')+button('Import backup','import')+button('Restart campaign','restart','','danger')+'</div><input type="file" id="importFile" accept=".json,application/json" hidden><div class="divider"></div><h3>Controls</h3><p>City: drag to orbit, shift-drag to pan, scroll to zoom, click a parcel to inspect it. Street / interior: WASD or arrow keys move, drag to turn. The parcel map is always clickable.</p><p>Pause or advance time at any speed; monthly rent, payroll, debt and aging are simulated. Important decisions pause time.</p>','settings');$('importFile').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let s=JSON.parse(await f.text());if(!valid(s))throw Error('Not a compatible save');init(s);toast('Backup imported.');}catch(err){toast('Could not import: '+err.message,true);}});}
 function exportSave(){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.href=url;a.download='property-empire-day-'+state.day+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);toast('Save backup exported.');}
@@ -373,18 +759,28 @@ function handle(act,v){if(act==='background'){background=Number(v);newModal();re
  case 'view':showView(v);return;
  case 'select':select(v,false);return;
  case 'locate':select(v,true);return;
- case 'filter':filter=v;render();return;
- case 'tree':tree=v;render();return;
+ case 'filter':filter=v;pageIndex=0;render();return;
+ case 'propertyTab':propertyTab=v;render();return;
+ case 'subpage':subpage[view]=v;pageIndex=0;render();return;
+ case 'page':pageIndex+=Number(v);render();return;
+ case 'skillTier':skillTier=Number(v);render();return;
+ case 'ownership':layer='owned';view='city';world?.metro();render(true);return;
+ case 'metro':view='city';world?.metro();render(true);return;
+ case 'district':districtClick(E.districts(E.city(state)).find(d=>d.id===v));return;
+ case 'districtSelect':districtSelected=v;render();return;
+ case 'focusDistrict':{const d=E.districts(E.city(state)).find(d=>d.id===v);if(d?.unlocked){view='city';world?.focusDistrict(d);render(true);}return;}
+ case 'ownedPrev':case 'ownedNext':{const a=E.owned(state);if(!a.length)return;let i=a.findIndex(p=>p.id===selected);let j=i<0?(act==='ownedNext'?0:a.length-1):(i+(act==='ownedNext'?1:-1)+a.length)%a.length;select(a[j].id,true);return;}
+ case 'tree':tree=v;skillTier=Math.min(3,Math.floor(E.skill(state,tree)/5));render();return;
  case 'layer':layer=v;render(true);return;
  case 'camera':if(v==='interior'&&(!p?.units||p.project))return toast('No accessible finished interior.',true);view='city';world?.modeTo(v);render(true);return;
- case 'zoom':if(world)world.distance=E.clamp(world.distance*(v==='-1'?.78:1.28),23,600);return;
+ case 'zoom':if(world)world.distance=E.clamp(world.distance*(v==='-1'?.78:1.28),23,2400);return;
  case 'resetcamera':world?.reset();renderMap();return;
  case 'night':if(world)world.night=1-world.night;return;
  case 'speed':state.speed=Number(v);renderTop();return;
  case 'advance':E.step(state,Number(v)||1);break;
  case 'skip':skipEvent();break;
  case 'negotiate':error=E.negotiate(state,p);break;
- case 'buy':error=E.buy(state,p,v==='loan');actionSuccess='Property acquired. Renovate, market units, or redevelop.';break;
+ case 'buy':error=E.buy(state,p,v==='loan');if(!error){propertyTab='overview';layer='owned';}actionSuccess='Property acquired. Renovate, market units, or redevelop.';break;
  case 'payDebt':error=E.payDebt(state,p);break;
  case 'sellModal':openModal('<h2>Sell '+esc(p.address)+'?</h2><p>Estimated closing proceeds after sale fees and mortgage payoff: <b>'+fmt(Math.round(E.value(state,p)*.95-p.loan))+'</b>. This returns ownership to the market.</p>'+button('Confirm sale','sell','','danger full'),'sell');return;
  case 'sell':error=E.sell(state,p);if(!error)closeModal();break;
@@ -399,7 +795,7 @@ function handle(act,v){if(act==='background'){background=Number(v);newModal();re
  case 'rezone':error=E.rezone(state,p,$('zoneSelect').value);if(!error)closeModal();break;
  case 'mergeModal':mergeModal();return;
  case 'merge':error=E.merge(state,p,E.getLot(state,v));if(!error)closeModal();break;
- case 'accept':error=E.accept(state,state.missions.find(m=>m.id===Number(v)));break;
+ case 'accept':error=E.accept(state,state.missions.find(m=>m.id===Number(v)));if(!error){subpage.contracts='active';pageIndex=0;}break;
  case 'claim':error=E.claim(state,state.missions.find(m=>m.id===Number(v)));break;
  case 'skill':error=E.spendSkill(state,v);break;
  case 'hire':error=E.hire(state,Number(v));break;
@@ -408,9 +804,7 @@ function handle(act,v){if(act==='background'){background=Number(v);newModal();re
  case 'faction':error=E.faction(state,v);break;
  case 'event':error=E.resolveEvent(state,v);if(!error)closeModal();break;
  case 'lifestyle':error=E.lifestyle(state,v);break;
- case 'region':state.activeCity=Number(v);selected=E.city(state).lots[0].id;E.refreshMissions(state);world?.reset();view='city';break;
- case 'regionModal':openModal('<h2>New regional operation</h2><p>Seeded generation creates a new population, property market and competing developers. Current holdings continue to operate.</p><div class="field"><label>City name (optional)</label><input id="regionName" placeholder="Generate a name" maxlength="30"></div><div class="field"><label>Market profile</label><select id="marketKind">'+E.marketKinds.map(m=>'<option>'+m+'</option>').join('')+'</select></div>'+button('Establish office · '+fmt(45000+state.cities.length*15000),'expand','new','primary full'),'region');return;
- case 'expand':error=E.expand(state,v,$('regionName')?.value||'',$('marketKind')?.value||'Balanced');if(!error){selected=E.city(state).lots[0].id;closeModal();view='city';world?.reset();}break;
+ case 'unlockDistrict':{const d=E.districts(E.city(state)).find(d=>d.id===v);error=E.unlockDistrict(state,v);if(!error){view='city';districtSelected=v;world?.set(state,E.city(state),selected,layer);world?.focusDistrict(d);actionSuccess=d.name.split(' · ')[0]+' unlocked — new properties on the same city map.';}break;}
  case 'rescue':error=E.rescue(state);break;
  case 'save':save(true);return;
  case 'export':exportSave();return;
@@ -423,8 +817,9 @@ function handle(act,v){if(act==='background'){background=Number(v);newModal();re
  }}catch(err){console.error(err);error='This action could not be completed.';}
  if(error){toast(error,true);return;}if(actionSuccess)toast(actionSuccess);else if(!['advance','skip','event'].includes(act))toast(state.log[0]?.msg||'Updated.');render(redraw);save();}
 document.addEventListener('click',event=>{let b=event.target.closest('[data-act]');if(b&&!b.disabled)handle(b.dataset.act,b.dataset.v);});
-document.addEventListener('input',e=>{if(e.target.id?.startsWith('build'))updateBuild();});
-document.addEventListener('change',e=>{if(e.target.id?.startsWith('build'))updateBuild();});
+document.addEventListener('input',e=>{if(e.target.id?.startsWith('build'))updateBuild();if(e.target.id==='listingSearch'){let cursor=e.target.selectionStart;searchTerm=e.target.value;pageIndex=0;render();let input=$('listingSearch');input?.focus();try{input?.setSelectionRange(cursor,cursor);}catch{}}});
+document.addEventListener('change',e=>{if(e.target.id?.startsWith('build'))updateBuild();if(e.target.id==='ownedJump'&&e.target.value)select(e.target.value,true);});
+let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>state&&render(),150);});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modalType&&modalType!=='onboarding'&&modalType!=='event')closeModal();});
 setInterval(()=>{if(!state||!state.speed||modalType||document.hidden)return;E.step(state,state.speed);render(true);save();},3800);
 window.addEventListener('pagehide',()=>save());

@@ -45,9 +45,75 @@ function makeCity(id,seed,name,kind='Balanced',size=10){
  let starter=lots.find(p=>p.x===1&&p.z===1); starter.asking=24000;starter.listed=true;starter.owner='Eleanor Shaw';starter.rent=1050;starter.occupancy=0;
  return {id,name,kind,seed,size,lots,population:round(size*size*84*prosperity),market:{Residential:prosperity,Commercial:prosperity,Industrial:prosperity,'Mixed-use':prosperity},trend:[100],cycle:'Stable',rivals:[{name:'Meridian Holdings',count:6,cash:400000},{name:'Northline Development',count:4,cash:260000}]};
 }
+// One persistent metropolitan area. The starter core and every neighborhood share world coordinates.
+const DISTRICT_SIZE=5;
+const districtDescriptors={
+ North:['Northgate','Cedar Heights','Pine Ridge','Summit Terrace'],
+ South:['Southbank','Foundry Quarter','Garden District','Southfields'],
+ West:['Westwood','Riverside','Willow Park','Oak Meadows'],
+ East:['East Market','Harbor Point','Lakeview','Union Square'],
+ Northwest:['Briar Ridge','Maple Grove','Crestwood','Redwood'],
+ Northeast:['North Market','Cedar Cross','Highland','Broadway'],
+ Southwest:['Old Mill','Westgate','Cottonwood','River Bend'],
+ Southeast:['Industrial Park','Copper Works','Meridian','Sunset'],
+};
+const districtContains=(d,x,z)=>x>=d.x&&z>=d.z&&x<d.x+d.w&&z<d.z+d.h;
+const districts=c=>c.districts||[];
+const districtAt=(c,x,z)=>districts(c).find(d=>districtContains(d,x,z));
+const districtOf=(s,p)=>p?districtAt(city(s),p.x,p.z):null;
+const bounds=c=>{const ds=districts(c);return ds.length?{minX:Math.min(...ds.map(d=>d.x)),minZ:Math.min(...ds.map(d=>d.z)),maxX:Math.max(...ds.map(d=>d.x+d.w-1)),maxZ:Math.max(...ds.map(d=>d.z+d.h-1))}:{minX:0,minZ:0,maxX:c.size-1,maxZ:c.size-1};};
+const districtAdjacent=(a,b)=>((a.x+a.w===b.x||b.x+b.w===a.x)&&Math.max(a.z,b.z)<Math.min(a.z+a.h,b.z+b.h))||((a.z+a.h===b.z||b.z+b.h===a.z)&&Math.max(a.x,b.x)<Math.min(a.x+a.w,b.x+b.w));
+function describeDistrict(x,z,seed){
+ const horiz=x<0?'West':x>=10?'East':'',vert=z<0?'North':z>=10?'South':'';
+ const dir=vert+horiz.toLowerCase();const direction=vert&&horiz?dir:vert||horiz;
+ const list=districtDescriptors[direction]||['Ashford Heights','Ashford Green','Ashford Exchange','Ashford Point'];
+ const ring=Math.max(x<0?-x/5:x>=10?1+(x-10)/5:0,z<0?-z/5:z>=10?1+(z-10)/5:0);
+ const r=rng((seed+Math.imul(x+61,8191)+Math.imul(z+97,131071))>>>0);
+ const variant=Math.abs(Math.floor(x/5)*13+Math.floor(z/5)*7)%list.length;
+ const theme=direction==='Southeast'||(z>=10&&x>=5)?'Industrial':(x>=10&&z>=0&&z<10)||direction==='Northeast'&&r()>.5?'Commercial':direction==='West'||direction==='Southwest'?'Riverside':r()<.25?'Mixed-use':'Residential';
+ return {id:'district:'+x+':'+z,x,z,w:5,h:5,name:list[variant]+' · '+(x<0?'W':x>=10?'E':'C')+(z<0?'N':z>=10?'S':'C')+ring,theme,ring,unlocked:false,cost:round((ring===1?10000:25000+(ring-2)*17500)*(theme==='Commercial'?1.5:theme==='Industrial'?1.15:1)*(0.9+r()*.2)/500)*500,level:ring===1?2:5+(ring-2)*3};
+}
+function createDistrictLots(c,d){
+ const r=rng((c.seed+Math.imul(d.x+107,1487)+Math.imul(d.z+109,5209))>>>0),out=[];
+ const taken=new Set(c.lots.map(p=>p.x+','+p.z));
+ for(let z=d.z;z<d.z+d.h;z++)for(let x=d.x;x<d.x+d.w;x++){
+  if(taken.has(x+','+z))continue;
+  let v=r(),type=d.theme==='Industrial'?(v<.48?'warehouse':v<.8?'land':v<.9?'retail':'park'):d.theme==='Commercial'?(v<.32?'office':v<.54?'retail':v<.69?'mixed':v<.86?'apartments':v<.96?'land':'park'):d.theme==='Mixed-use'?(v<.28?'apartments':v<.5?'retail':v<.7?'house':v<.85?'land':'park'):(v<.48?'house':v<.66?'apartments':v<.86?'land':v<.95?'park':'retail');
+  if(x===d.x+2&&z===d.z+2)type='land'; // at least one development site
+  const t=types[type],floors=type==='house'?1+Math.floor(r()*2):type==='apartments'?2+Math.floor(r()*4):type==='office'||type==='mixed'?5+Math.floor(r()*13):t.floors?1:0;
+  const condition=round(52+r()*43),desirability=round(clamp(64+r()*28-d.ring*4+(d.theme==='Riverside'?8:0),35,99));
+  const base=type==='park'?0:round((type==='land'?16000+desirability*280:type==='house'?30000+desirability*620:type==='warehouse'?85000+desirability*1000:48000+floors*t.cost*1.8+desirability*920)*(.8+condition/270)/100)*100;
+  const zone=type==='land'?(d.theme==='Industrial'?'Industrial':d.theme==='Commercial'?'Mixed-use':d.theme==='Mixed-use'?'Mixed-use':'Residential'):t.zone;
+  const rent=round(t.rent*(.6+desirability/185)*(condition/180+.55)/10)*10;
+  const num=1000+(Math.abs(z+100)*100)+(x+100);
+  out.push({id:'metro-'+x+':'+z,x,z,district:d.id,address:num+' '+streets[((z*3+x)%streets.length+streets.length)%streets.length]+' '+(x%3===0?'Ave':'St'),type,zone,floors,style:pick(['Brick','Modern glass','Stone','Contemporary'],r),condition,desirability,base,owner:type==='park'?'City of '+c.name:pick(names,r),listed:type!=='park'&&(type==='land'||r()<.48),asking:round(base*(.88+r()*.25)/100)*100,units:type==='house'?1:Math.max(0,round(floors*t.units)),rent,occupancy:type==='land'||type==='park'?0:round(60+r()*36),satisfaction:round(55+r()*35),loan:0,rate:0,project:null,owned:false,history:[],upgrades:[],mergedTo:null});
+ }
+ return out;
+}
+function setupMetro(s){
+ if(s.version===2&&s.cities.length===1&&s.cities[0].districts?.length)return s;
+ const c=s.cities[0],old=s.cities.slice(1);
+ // Existing saves and any prior expansions keep their actual properties and IDs.
+ for(const former of old){const right=Math.max(...c.lots.map(p=>p.x))+1,minX=Math.min(...former.lots.map(p=>p.x)),minZ=Math.min(...former.lots.map(p=>p.z));for(const p of former.lots){p.x=right+p.x-minX;p.z=p.z-minZ;c.lots.push(p);}c.population+=former.population||0;c.rivals.push(...former.rivals);}
+ c.districts=[{id:'core',x:0,z:0,w:10,h:10,name:'Central Ashford',theme:'Mixed-use',ring:0,unlocked:true,cost:0,level:1}];
+ let maxX=Math.max(19,...c.lots.map(p=>p.x+5)),maxZ=Math.max(19,...c.lots.map(p=>p.z+5)),minX=Math.min(-10,...c.lots.map(p=>p.x-5)),minZ=Math.min(-10,...c.lots.map(p=>p.z-5));
+ // Fresh saves: a 30x30 city footprint, including the 10x10 core.
+ if(!old.length&&c.lots.every(p=>p.x>=0&&p.x<10&&p.z>=0&&p.z<10)){minX=minZ=-10;maxX=maxZ=19;}
+ for(let z=Math.floor(minZ/5)*5;z<=maxZ;z+=5)for(let x=Math.floor(minX/5)*5;x<=maxX;x+=5){
+  if(x>=0&&x<10&&z>=0&&z<10)continue;
+  const d=describeDistrict(x,z,c.seed);d.unlocked=c.lots.some(p=>districtContains(d,p.x,p.z));c.districts.push(d);
+ }
+ for(const d of c.districts){if(d.unlocked&&d.id!=='core')c.lots.push(...createDistrictLots(c,d));}
+ for(const p of c.lots)p.district=districtAt(c,p.x,p.z)?.id||'core';
+ c.size=bounds(c).maxX-bounds(c).minX+1;s.cities=[c];s.activeCity=c.id;s.version=2;
+ for(const m of s.missions)m.city=c.id;
+ return s;
+}
+function unlockStatus(s,d){if(!d)return {ok:false,reason:'Select a neighborhood.'};if(d.unlocked)return {ok:false,reason:'Already unlocked'};if(!districts(city(s)).some(a=>a.unlocked&&districtAdjacent(a,d)))return {ok:false,reason:'Unlock an adjoining neighborhood first.'};if(s.level<d.level)return {ok:false,reason:'Requires level '+d.level};if(s.cash<d.cost)return {ok:false,reason:'Need '+money(d.cost-s.cash)+' more cash'};return {ok:true,reason:'Ready to unlock'};}
+function unlockDistrict(s,id){const c=city(s),d=districts(c).find(d=>d.id===id);let status=unlockStatus(s,d);if(!status.ok)return status.reason;tx(s,-d.cost,'Neighborhood access · '+d.name);d.unlocked=true;c.lots.push(...createDistrictLots(c,d));c.population+=d.w*d.h*72;xp(s,125+d.ring*30);log(s,'Unlocked '+d.name+' — '+d.w*d.h+' more parcels on the same map.');news(s,'Ashford Ledger','City expands into '+d.name,'New property listings and jobs are now open to investors.');check(s);refreshMissions(s);return null;}
 function newGame(background=0,player='Alex',seed=6021){
  let bg=backgrounds[background]||backgrounds[0],s={version:1,player:player.trim().slice(0,32)||'Alex',background:bg[0],day:1,cash:5000,credit:620,xp:0,level:1,points:3,skills:Object.fromEntries(Object.keys(trees).map(k=>[k,k===bg[1]?1:0])),seed,random:seed,cities:[makeCity(0,seed,'Ashford')],activeCity:0,rep:{Public:50,Government:bg[1]==='influence'?65:48,Business:50,Tenants:50,Media:50,Underground:bg[1]==='underground'?32:12,Environment:50},risk:0,missions:[],nextMission:1,employees:[],news:[],ledger:[],achievements:[],stats:{jobs:0,buys:0,builds:0,renovations:0,sales:0,earned:0,missions:0,peak:5000,events:0},event:null,history:[5000],campaign:0,log:[],personal:{home:'Rented apartment',office:false,heir:null},speed:0};
- log(s,'Welcome to Ashford. Start with contracts and build a deposit for 202 Briar St.');news(s,'Ashford Ledger','Local market holds steady','Small contractors are in demand as owners prepare older properties for new tenants.');refreshMissions(s);return s;
+ log(s,'Welcome to Ashford. Start with contracts and build a deposit for 202 Briar St.');news(s,'Ashford Ledger','Local market holds steady','Small contractors are in demand as owners prepare older properties for new tenants.');setupMetro(s);refreshMissions(s);return s;
 }
 function random(s){s.random=(Math.imul(1664525,s.random)+1013904223)>>>0;return s.random/4294967296;}
 const city=s=>s.cities.find(c=>c.id===s.activeCity)||s.cities[0];
@@ -73,7 +139,7 @@ function log(s,msg){s.log.unshift({day:s.day,msg});s.log=s.log.slice(0,50);}
 function news(s,publisher,headline,body){s.news.unshift({day:s.day,publisher,headline,body});s.news=s.news.slice(0,50);}
 function tx(s,n,label){s.cash=round(s.cash+n);if(n>0)s.stats.earned+=n;s.ledger.unshift({day:s.day,amount:round(n),label});s.ledger=s.ledger.slice(0,250);}
 function check(s){
- s.stats.peak=Math.max(s.stats.peak,netWorth(s));let a=[['First Set of Keys',s.stats.buys>0],['First Paycheck',s.stats.jobs>0],['From the Ground Up',s.stats.builds>0],['Fixer Upper',s.stats.renovations>0],['Neighborhood Landlord',owned(s).length>=10],['First Million',netWorth(s)>=1e6],['Global Footprint',s.cities.length>=25],['Regional Reach',s.cities.length>=2],['Corporate Machine',s.employees.length>=8],['Skyline Architect',owned(s).some(p=>p.floors>=50)],['Billionaire',netWorth(s)>=1e9],['Clean Reputation',netWorth(s)>1e6&&s.risk===0&&s.rep.Public>75],['Generational Wealth',!!s.personal.heir]];
+ s.stats.peak=Math.max(s.stats.peak,netWorth(s));let a=[['First Set of Keys',s.stats.buys>0],['First Paycheck',s.stats.jobs>0],['From the Ground Up',s.stats.builds>0],['Fixer Upper',s.stats.renovations>0],['Neighborhood Landlord',owned(s).length>=10],['First Million',netWorth(s)>=1e6],['Metropolitan Empire',districts(city(s)).filter(d=>d.unlocked).length>=25],['Neighborhood Pioneer',districts(city(s)).filter(d=>d.unlocked).length>=2],['Corporate Machine',s.employees.length>=8],['Skyline Architect',owned(s).some(p=>p.floors>=50)],['Billionaire',netWorth(s)>=1e9],['Clean Reputation',netWorth(s)>1e6&&s.risk===0&&s.rep.Public>75],['Generational Wealth',!!s.personal.heir]];
  for(let [name,ok] of a)if(ok&&!s.achievements.includes(name)){s.achievements.push(name);xp(s,80);log(s,'Achievement: '+name);}
 }
 function spendSkill(s,k){if(s.points<1||skill(s,k)>=20||!trees[k])return 'No skill point available.';if(s.level<1+Math.floor(skill(s,k)/5)*5)return 'Reach level '+(1+Math.floor(skill(s,k)/5)*5)+' to unlock the next tier.';s.points--;s.skills[k]++;log(s,'Unlocked '+trees[k][1][s.skills[k]-1]);return null;}
@@ -137,12 +203,11 @@ function step(s,n=1){n=clamp(round(n),1,365);for(let i=0;i<n;i++){
  if(!s.event&&s.day%37===0&&owned(s).length>=2){let p=pick(owned(s),()=>random(s));s.event={kind:'redevelopment',title:'Riverside redevelopment',body:'A civic planning committee wants a partner. Choose an approach for '+p.address+'.',lot:p.id,options:[{label:'Community plan · $2,500',outcome:'community'},{label:'Luxury plan · $4,500',outcome:'luxury'},{label:'Investor partnership · $1,000',outcome:'investor'},{label:'Decline',outcome:'decline'}]};}
  refreshMissions(s);check(s);
  }return null;}
-function expand(s,kind='edge',name='',market='Balanced'){if(kind==='edge'){let c=city(s),cost=10000+c.size*2000;if(s.cash<cost)return 'Expansion requires '+money(cost)+'.';if(c.size>=24)return 'Regional planning limit reached (24×24).';tx(s,-cost,'Annexed surrounding land');let bigger=makeCity(c.id,c.seed,c.name,c.kind,c.size+2);let used=new Set(c.lots.map(p=>p.id));c.lots.push(...bigger.lots.filter(p=>!used.has(p.id)).map(p=>({...p,type:'land',floors:0,units:0,rent:0,occupancy:0,zone:'Residential',owner:'Regional Land Trust',listed:true,asking:round(10000+random(s)*18000),base:22000})));c.size+=2;xp(s,140);log(s,'Annexed land · '+c.size+'×'+c.size+' city blocks.');}
- else{let cost=45000+s.cities.length*15000;if(s.level<8)return 'Reach level 8 to open a regional operation.';if(s.cash<cost)return 'Regional office requires '+money(cost)+'.';tx(s,-cost,'Regional expansion');let id=Math.max(...s.cities.map(c=>c.id))+1;let c=makeCity(id,round(random(s)*4294967295),name.trim().slice(0,30)||regionNames[id%regionNames.length]+' '+(id>=regionNames.length?id:''),marketKinds.includes(market)?market:'Balanced');s.cities.push(c);s.activeCity=id;xp(s,220);log(s,'Opened regional operation in '+c.name);}check(s);refreshMissions(s);return null;}
+function expand(s,id){return unlockDistrict(s,id);}
 function rescue(s){if(s.cash>1000)return 'Restructuring is only available when cash is below $1,000.';for(let p of owned(s))if(p.loan)p.loan=round(p.loan*1.05);tx(s,3500,'Recovery credit line');s.credit=clamp(s.credit-35,300,850);rep(s,'Business',-5);log(s,'Recovery financing approved. Return to paid contracts.');return null;}
 function milestone(s){let goals=[{label:'Complete your first paid contract',done:s.stats.jobs>=1},{label:'Earn $10,000 in cash',done:s.stats.earned>=10000||s.cash>=10000},{label:'Acquire your first property',done:s.stats.buys>=1},{label:'Finish a property renovation',done:s.stats.renovations>=1},{label:'Reach 85% occupancy on a rental',done:owned(s).some(p=>p.occupancy>=85)||s.campaign>=5},{label:'Build an original development',done:s.stats.builds>=1},{label:'Reach $1 million net worth',done:netWorth(s)>=1e6}];while(s.campaign<goals.length&&goals[s.campaign].done){s.campaign++;xp(s,60);log(s,'Campaign milestone achieved · '+goals[s.campaign-1].label);}return goals;}
 function lifestyle(s,key){if(key==='home'){if(s.personal.home!=='Rented apartment')return 'Already own a residence.';if(s.cash<25000)return 'Residence costs $25,000.';tx(s,-25000,'Personal residence');s.personal.home='Garden residence';rep(s,'Business',4);}
  else if(key==='office'){if(s.personal.office)return 'Executive office already owned.';if(s.cash<50000)return 'Executive office costs $50,000.';tx(s,-50000,'Executive office');s.personal.office=true;s.skills.management=Math.min(20,skill(s,'management')+1);}
  else if(key==='heir'){if(s.personal.heir)return 'Succession plan already established.';if(s.level<30||netWorth(s)<1e6)return 'Requires level 30 and $1M net worth.';s.personal.heir={name:s.player+' II',specialty:'Investment strategy'};xp(s,150);}check(s);return null;}
-root.Empire={clamp,round,money,short,rng,backgrounds,trees,types,marketKinds,roles,improvements,newGame,city,allLots,owned,getLot,lotCity,skill,value,gross,expenses,payment,flow,payroll,netWorth,cashFlow,title,threshold,xp,spendSkill,quote,negotiate,buy,sell,renovationCost,renovate,lease,changeRent,maxFloors,buildQuote,canBuild,build,rezone,merge,payDebt,refreshMissions,accept,claim,hire,fire,train,faction,resolveEvent,step,expand,rescue,milestone,lifestyle,log,check};
+root.Empire={clamp,round,money,short,rng,backgrounds,trees,types,marketKinds,roles,improvements,newGame,setupMetro,districts,districtAt,districtOf,bounds,districtAdjacent,unlockStatus,unlockDistrict,city,allLots,owned,getLot,lotCity,skill,value,gross,expenses,payment,flow,payroll,netWorth,cashFlow,title,threshold,xp,spendSkill,quote,negotiate,buy,sell,renovationCost,renovate,lease,changeRent,maxFloors,buildQuote,canBuild,build,rezone,merge,payDebt,refreshMissions,accept,claim,hire,fire,train,faction,resolveEvent,step,expand,rescue,milestone,lifestyle,log,check};
 })(typeof window!=='undefined'?window:globalThis);
