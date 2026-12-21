@@ -41,3 +41,7 @@ node test-engine.js
 ```
 
 The game uses fictional game economics, not real investment advice.
+
+## Portable build
+
+Download `Property-Empire.html` directly and open it in Chrome to play without extracting or hosting anything. The standalone edition embeds all source and styles. After editing source files, regenerate it with `node build-standalone.js`.
